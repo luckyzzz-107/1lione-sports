@@ -2052,32 +2052,137 @@ function escapeHTML(value) {
 
 let speechQueue = [];
 let speechBusy = false;
+let speechDoneCallbacks = [];
+let speechEpoch = 0;
+let auctioneerLineCount = 0;
+
+function isAuctioneerSpeaking() {
+  return !!(state.voice && (speechBusy || speechQueue.length));
+}
+
+function updateVoiceStatus(message) {
+  const el = $("voiceStatus");
+  if (el) el.textContent = message;
+}
+
+function runSpeechDoneCallbacks() {
+  if (speechBusy || speechQueue.length) return;
+  const callbacks = speechDoneCallbacks.splice(0);
+  callbacks.forEach(callback => {
+    try { callback(); } catch (error) { console.warn("Voice callback:", error); }
+  });
+  if (typeof updateUI === "function") updateUI();
+}
+
+function waitForSpeech(callback) {
+  if (!state.voice || !("speechSynthesis" in window) || (!speechBusy && !speechQueue.length)) {
+    callback();
+    return;
+  }
+  speechDoneCallbacks.push(callback);
+}
 
 function speak(message) {
   if (!state.voice || !("speechSynthesis" in window)) return;
-  speechQueue.push(String(message));
-  if (speechBusy) return;
-  speakNext();
+  const cleanMessage = String(message || "").trim();
+  if (!cleanMessage) return;
+  speechQueue.push(cleanMessage);
+  updateVoiceStatus("🎙️ Auctioneer is speaking... please wait");
+  if (typeof updateUI === "function") updateUI();
+  if (!speechBusy) speakNext();
 }
 
 function speakNext() {
-  if (!state.voice || !("speechSynthesis" in window)) { speechQueue = []; speechBusy = false; return; }
+  if (!state.voice || !("speechSynthesis" in window)) {
+    speechQueue = [];
+    speechBusy = false;
+    runSpeechDoneCallbacks();
+    return;
+  }
+
   const message = speechQueue.shift();
-  if (!message) { speechBusy = false; return; }
+  if (!message) {
+    speechBusy = false;
+    updateVoiceStatus("🎙️ Ready for the next bid");
+    runSpeechDoneCallbacks();
+    return;
+  }
+
   speechBusy = true;
+  const thisEpoch = speechEpoch;
   try {
     const utterance = new SpeechSynthesisUtterance(message);
     utterance.lang = "hi-IN";
-    utterance.rate = 0.91;
-    utterance.pitch = 1.02;
+    utterance.rate = 0.84;
+    utterance.pitch = 1.04;
     utterance.volume = 1;
-    utterance.onend = () => { speechBusy = false; setTimeout(speakNext, 260); };
-    utterance.onerror = () => { speechBusy = false; setTimeout(speakNext, 180); };
+
+    // Prefer an installed Hindi voice. Browser/device voice availability varies.
+    const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+    const hindiVoice = voices.find(voice => /^hi(-|_|$)/i.test(voice.lang || "")) ||
+      voices.find(voice => /hindi/i.test(voice.name || ""));
+    if (hindiVoice) utterance.voice = hindiVoice;
+
+    utterance.onstart = () => {
+      if (thisEpoch !== speechEpoch) return;
+      updateVoiceStatus("🎙️ बोल रही हूँ... आपकी बारी थोड़ी देर में");
+      if (typeof updateUI === "function") updateUI();
+    };
+    utterance.onend = () => {
+      if (thisEpoch !== speechEpoch) return;
+      speechBusy = false;
+      updateVoiceStatus(speechQueue.length ? "🎙️ अगली घोषणा..." : "🎙️ अगली बोली का इंतज़ार है");
+      if (typeof updateUI === "function") updateUI();
+      setTimeout(speakNext, 420); // small natural pause between announcements
+    };
+    utterance.onerror = () => {
+      if (thisEpoch !== speechEpoch) return;
+      speechBusy = false;
+      setTimeout(speakNext, 250);
+    };
     window.speechSynthesis.speak(utterance);
   } catch (error) {
     speechBusy = false;
     console.log("Voice unavailable:", error);
+    setTimeout(speakNext, 150);
   }
+}
+
+function auctioneerIntro(player) {
+  auctioneerLineCount++;
+  const name = playerName(player);
+  const role = player.role || "cricket player";
+  const rating = playerRating(player);
+  const base = money(playerBase(player));
+  const jokes = [
+    "Team owners, purse sambhal ke! Yeh auction hai, shaadi ka shopping budget nahi.",
+    "Aaj ki boli mein dil bada rakhiye, lekin calculator usse bhi bada rakhiye.",
+    "Jo player ko sahi daam par lega, wahi asli auction ka sher kehlayega.",
+    "Purse mein paisa hai toh dikhaiye, lekin aakhri player ke liye bhi kuch bachaiye.",
+    "Dosto, yahan sirf naam nahi, team ka balance bhi khareedna hai."
+  ];
+  let line = `Agla lot aa chuka hai. ${name}. ${role}. Player rating ${rating} out of 100. Base price ${base}. Ab dono team ke malik dhyan se dekhein, yeh khiladi aapki team ka game badal sakta hai.`;
+  if (auctioneerLineCount % 2 === 0) line += " " + jokes[(auctioneerLineCount / 2 - 1) % jokes.length];
+  return line;
+}
+
+function auctioneerBid(side, player, amount) {
+  const name = playerName(player);
+  const lines = side === "you" ? [
+    `Kya baat hai! Aapki taraf se ${money(amount)} ki zabardast boli. ${name} ko lene ke liye aap poori taiyari mein lag rahe hain.`,
+    `Wah malik wah! ${money(amount)} tak pahunch gaye. AI ke calculator mein abhi dhuaan nikalne wala hai!`,
+    `Aapne phir se daam badha diya. ${money(amount)}! Dekhte hain AI mein kitna dum baaki hai.`
+  ] : [
+    `AI ne jawab de diya hai! ${money(amount)} ki boli. ${name} ko itni aasani se jaane nahi degi AI team.`,
+    `Oho! AI bhi peeche hatne wali nahi. ${money(amount)} crore. Ab malik, soch samajh kar agla kadam!`,
+    `Computer ne hisaab laga liya hai aur ${money(amount)} ki boli laga di. Muqabla ab garam ho raha hai!`
+  ];
+  return lines[Math.floor(Math.random() * lines.length)];
+}
+
+function auctioneerSold(side, player, amount) {
+  if (side === "you") return `Going once... going twice... aur bik gaya! ${playerName(player)} ${money(amount)} mein aapki team ke naam. Bahut badhiya kharidaari, malik!`; 
+  return `Going once... going twice... SOLD! ${playerName(player)} ${money(amount)} mein AI team ke ho gaye. AI ne is baar smart deal pakdi hai!`;
 }
 
 function playerBase(player) {
@@ -2329,21 +2434,30 @@ function updateUI() {
 
   const bidButtons = ["bid05", "bid1", "bid2", "bid5"];
 
+  const auctioneerTalking = isAuctioneerSpeaking();
   bidButtons.forEach(id => {
     const button = $(id);
     if (button) {
-      button.disabled =
-        !current || state.youPassed ||
+      button.disabled = auctioneerTalking || !current || state.youPassed ||
         sideIsFull("you") || state.purses.you <= 0;
+      button.title = auctioneerTalking ? "Auctioneer is speaking. Please wait." : "Place your bid";
     }
   });
 
   const passBtn = $("passBtn");
-  if (passBtn) passBtn.disabled = !current || state.youPassed;
+  if (passBtn) passBtn.disabled = auctioneerTalking || !current || state.youPassed;
+  if (auctioneerTalking) setText("warningText", "🎙️ Auctioneer is speaking. Bidding buttons will unlock after the announcement.");
+  else if (current && !state.youPassed) setText("warningText", "Your turn — choose a bid or PASS.");
 }
 
 function startGame(mode, teamName = null) {
   stopTimers();
+  speechEpoch++;
+  speechQueue = [];
+  speechBusy = false;
+  speechDoneCallbacks = [];
+  if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+  updateVoiceStatus("🎙️ Auctioneer is getting ready...");
 
   state.mode = mode;
   state.selectedTeam = teamName;
@@ -2396,7 +2510,7 @@ function startGame(mode, teamName = null) {
   setTextIfPresent("youCount", `0/${CONFIG.teamSize}`);
   setTextIfPresent("aiCount", `0/${CONFIG.teamSize}`);
   logEvent(`🏏 ${mode === "franchise" ? "Franchise auction" : "Mega auction"} shuru! Purse ${CONFIG.purse} crore, squad ${CONFIG.teamSize} players.`);
-  speak("Namaskar dosto! Swagat hai aaj ke dhamakedaar cricket auction mein. Chaliye, pehla khiladi dekhte hain!");
+  speak("Namaskar dosto! 1LION ke grand cricket auction mein aap sabka bahut bahut swagat hai. Main hoon aaj ki auctioneer. Aaj hogi zabardast bidding, thoda mazaak, aur team banane ki asli jung. Malik log, purse sambhaliye aur apni strategy taiyar rakhiye. Chaliye shuru karte hain!");
 
   nextLot();
 }
@@ -2444,11 +2558,16 @@ function nextLot() {
   state.running = true;
 
   logEvent(`🔔 Lot ${state.lot}: ${playerName(player)} is up for auction!`);
-  speak(`Agla khiladi... ${playerName(player)}! Inka base price hai ${money(playerBase(player))}. Kya koi boli lagayega?`);
+  speak(auctioneerIntro(player));
 
   updateUI();
-  startAuctionTimer();
-  scheduleAI();
+  // The 10-second bidding clock starts after the player introduction finishes.
+  // During live bidding commentary, the clock and AI continue normally.
+  waitForSpeech(() => {
+    if (!state.running || state.current !== player) return;
+    startAuctionTimer();
+    scheduleAI();
+  });
 }
 
 function startAuctionTimer() {
@@ -2480,7 +2599,7 @@ function resetAuctionTimer() {
 }
 
 function userBid(increase) {
-  if (!state.current || !state.running || state.youPassed) return;
+  if (!state.current || !state.running || state.youPassed || isAuctioneerSpeaking()) return;
   if (sideIsFull("you")) {
     logEvent("⚠️ Your squad is already full!");
     return;
@@ -2504,7 +2623,7 @@ function userBid(increase) {
   state.lastYouBid = newBid;
 
   logEvent(`💰 YOU bid ₹${money(newBid)} Cr`);
-  speak(`Wah! ${money(newBid)} crore ki boli! Kya koi isse aage jayega?`);
+  speak(auctioneerBid("you", state.current, newBid));
 
   resetAuctionTimer();
   updateUI();
@@ -2544,10 +2663,10 @@ function scheduleAI() {
         if (state.leader === "you") {
           state.leader = null;
           logEvent("🏳️ You withdrew. AI could not beat the current price — player UNSOLD.");
-          speak("Aakhri boli se aage AI nahi jaa payi. Khiladi unsold!");
+          speak(`Aapne pass kar diya tha aur AI ne bhi ${money(state.bid)} se upar jaana theek nahi samjha. ${playerName(player)} unsold! Kabhi kabhi sabse smart bid hoti hai bid na lagana.`);
         } else {
           logEvent(`❌ ${playerName(player)} UNSOLD — no team placed a bid.`);
-          speak("Koi boli nahi aayi dosto. Ye khiladi unsold rahe!");
+          speak(`Dosto, kisi bhi team ne opening bid nahi lagayi. ${playerName(player)} unsold! Koi baat nahi, agla lot aur bhi interesting ho sakta hai.`);
         }
         closeLot();
       }
@@ -2561,7 +2680,7 @@ function scheduleAI() {
     state.lastBidder = "ai";
     state.lastAIBid = newBid;
     logEvent(`🤖 AI bid ₹${money(newBid)} Cr`);
-    speak(`AI ki taraf se ${money(newBid)} crore! Kya koi aur badhayega?`);
+    speak(auctioneerBid("ai", player, newBid));
     resetAuctionTimer();
     updateUI();
 
@@ -2576,14 +2695,14 @@ function scheduleAI() {
 }
 
 function passAuction() {
-  if (!state.current || !state.running || state.youPassed) return;
+  if (!state.current || !state.running || state.youPassed || isAuctioneerSpeaking()) return;
   state.youPassed = true;
   logEvent("🏳️ YOU PASS — you are out of this player's bidding. AI will continue independently.");
-  speak("Aapne pass kar diya hai. Ab dekhte hain AI kitni boli lagati hai!");
+  speak(`Aapne is khiladi ke liye filhaal haath peeche kheench liya hai. Lekin auction abhi khatam nahi hua, AI team apna faisla khud karegi. Dekhte hain ${playerName(state.current)} kiski team mein jaate hain!`);
 
   if (state.leader === "ai") {
     // AI already leads; the user has withdrawn, so the player is awarded to AI.
-    setTimeout(() => { if (state.running && state.leader === "ai") closeLot(); }, 1700);
+    waitForSpeech(() => { if (state.running && state.leader === "ai") closeLot(); });
   } else {
     scheduleAI();
   }
@@ -2605,24 +2724,26 @@ function closeLot() {
 
   if (state.leader === "you" && !state.youPassed) {
     sellPlayer("you", player, state.bid);
-    speak(`Bik gaya! ${playerName(player)} aapki team mein ${money(state.bid)} crore mein!`);
+    speak(auctioneerSold("you", player, state.bid));
   } else if (state.leader === "ai") {
     sellPlayer("ai", player, state.bid);
-    speak(`Bik gaya! ${playerName(player)} AI ki team mein ${money(state.bid)} crore mein!`);
+    speak(auctioneerSold("ai", player, state.bid));
   } else {
     player.sold = false;
     player.unsold = true;
     logEvent(`❌ ${playerName(player)} went UNSOLD`);
-    speak(`Koi boli nahi aayi. ${playerName(player)} unsold!`);
+    speak(`Koi boli nahi aayi! ${playerName(player)} is lot mein unsold rahe. Malik log, agle khiladi ke liye taiyar ho jaiye.`);
   }
 
   updateUI();
 
-  state.nextID = setTimeout(() => {
-    state.nextID = null;
-    state.current = null;
-    nextLot();
-  }, 1400);
+  // Hammer/result announcement must finish before the next player is shown.
+  waitForSpeech(() => {
+    if (!state.running && !state.auctionFinished) {
+      state.current = null;
+      nextLot();
+    }
+  });
 }
 
 function sellPlayer(side, player, price) {
@@ -2975,7 +3096,7 @@ function finishGame() {
   const medal = $("modalMedal");
   if (medal) medal.textContent = "🏆";
 
-  showModal("AUCTION RESULTS", body);
+  waitForSpeech(() => showModal("AUCTION RESULTS", body));
 
   const playAgain = $("playAgain");
   if (playAgain) playAgain.style.display = "inline-flex";
@@ -3043,11 +3164,15 @@ function toggleVoice() {
   }
 
   if (!state.voice && "speechSynthesis" in window) {
+    speechEpoch++;
     speechQueue = [];
     speechBusy = false;
+    speechDoneCallbacks = [];
     window.speechSynthesis.cancel();
+    updateVoiceStatus("Voice off — auction continues");
+    updateUI();
   } else if (state.voice) {
-    speak("Auctioneer voice is now on!");
+    speak("Auctioneer ki awaaz wapas aa gayi hai. Chaliye, bidding shuru karte hain!");
   }
 }
 
