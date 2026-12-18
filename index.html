@@ -696,6 +696,27 @@ button:disabled {
   margin-top:12px;
 }
 
+.main-actions-single {
+  grid-template-columns:1fr;
+}
+
+.live-bid-row {
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:4px 10px;
+  align-items:center;
+  padding:10px 11px;
+  border-radius:10px;
+  margin-top:8px;
+  background:rgba(255,255,255,.035);
+  border:1px solid var(--border);
+}
+.live-bid-row span { color:var(--muted); font-size:9px; font-weight:800; letter-spacing:.6px; }
+.live-bid-row strong { color:var(--gold); font-family:'Barlow Condensed',sans-serif; font-size:22px; }
+.live-bid-row small { grid-column:1 / -1; color:var(--muted); font-size:10px; }
+.you-bid-row { border-left:3px solid #36d399; }
+.ai-bid-row { border-left:3px solid #ff7777; }
+
 .main-actions button {
   min-height:47px;
   font-size:13px;
@@ -1094,8 +1115,7 @@ button:disabled {
       <div class="mode-icon">🏆</div>
       <h2>MEGA AUCTION</h2>
       <p>
-        Start with a ₹100 Cr purse. Compete for top international
-        and Indian cricket stars.
+        Start with a ₹100 Cr purse. Build an 11-player squad from the global player pool.
       </p>
       <span class="mode-meta">₹100 CRORE PURSE →</span>
     </button>
@@ -1104,8 +1124,7 @@ button:disabled {
       <div class="mode-icon">🏏</div>
       <h2>FRANCHISE AUCTION</h2>
       <p>
-        Choose your IPL franchise, build its squad and challenge
-        the AI in a team auction.
+        Choose an IPL franchise. Compete for 8 players from its franchise player history.
       </p>
       <span class="mode-meta">CHOOSE YOUR TEAM →</span>
     </button>
@@ -1114,12 +1133,12 @@ button:disabled {
 
   <div class="info-strip">
     <div class="info-box">
-      <strong>₹100 CR</strong>
-      <span>STARTING PURSE</span>
+      <strong>₹100 / ₹50 CR</strong>
+      <span>MEGA / FRANCHISE PURSE</span>
     </div>
     <div class="info-box">
-      <strong>300+</strong>
-      <span>PLAYER DATABASE TARGET</span>
+      <strong>228+</strong>
+      <span>PLAYER DATABASE</span>
     </div>
     <div class="info-box">
       <strong>10 SEC</strong>
@@ -1185,7 +1204,7 @@ button:disabled {
       <div id="youPurse" class="purse-value">₹100.00 Cr</div>
 
       <div class="team-stats">
-        <span>Players: <b id="youCount">0</b>/8</span>
+        <span>Players: <b id="youCount">0/11</b></span>
         <span>Spent: <b id="youSpent">₹0</b></span>
       </div>
 
@@ -1203,7 +1222,7 @@ button:disabled {
       <div id="aiPurse" class="purse-value">₹100.00 Cr</div>
 
       <div class="team-stats">
-        <span>Players: <b id="aiCount">0</b>/8</span>
+        <span>Players: <b id="aiCount">0/11</b></span>
         <span>Spent: <b id="aiSpent">₹0</b></span>
       </div>
 
@@ -1291,16 +1310,10 @@ button:disabled {
 
           </div>
 
-          <div class="main-actions">
-
-            <button id="takeBtn" class="btn-green" type="button">
-              ✓ LE LO!
-            </button>
-
+          <div class="main-actions main-actions-single">
             <button id="passBtn" class="btn-red" type="button">
-              ✕ PASS
+              ✕ PASS / WITHDRAW
             </button>
-
           </div>
 
           <div id="warningText" class="warning-text">
@@ -1331,6 +1344,18 @@ button:disabled {
     <!-- SIDE PANELS -->
 
     <aside class="side-panel">
+
+      <div class="side-card live-bid-board">
+        <div class="side-title">LIVE BIDDING <small>NOW</small></div>
+        <div class="live-bid-row you-bid-row">
+          <span>🟢 YOUR LAST BID</span><strong id="youLiveBid">—</strong>
+          <small id="youBidState">Waiting</small>
+        </div>
+        <div class="live-bid-row ai-bid-row">
+          <span>🤖 AI LAST BID</span><strong id="aiLiveBid">—</strong>
+          <small id="aiBidState">Thinking...</small>
+        </div>
+      </div>
 
       <div class="side-card">
         <div class="side-title">
@@ -1414,11 +1439,11 @@ button:disabled {
 
 const CONFIG = {
   purse: 100,
-  teamSize: 8,
+  teamSize: 11,
   timer: 10,
   minimumBid: 0.5,
-  aiAggression: 0.90,
-  maxLog: 35
+  aiAggression: 1,
+  maxLog: 45
 };
 
 const TEAMS = [
@@ -1694,6 +1719,21 @@ const RAW_PLAYERS = [
 
 ];
 
+// IPL franchise history links for players already present in the database.
+// This lets former players appear for the franchise they represented earlier.
+const FRANCHISE_HISTORY = {
+  CSK: ["Faf du Plessis","Dwayne Bravo","Shane Watson","Michael Hussey","Murali Vijay","Suresh Raina","Ambati Rayudu","Robin Uthappa","Ravichandran Ashwin","Albie Morkel","Matthew Hayden","Ben Stokes","Moeen Ali","Imran Tahir","Kedar Jadhav","Jacob Oram","Daryl Mitchell","Rachin Ravindra","Devon Conway","Mitchell Santner"],
+  MI: ["Kieron Pollard","Lasith Malinga","Harbhajan Singh","Ambati Rayudu","Quinton de Kock","Trent Boult","Lendl Simmons","Dwayne Smith","Yuvraj Singh","Sachin Tendulkar","Zaheer Khan","Parthiv Patel","Piyush Chawla","Nathan Coulter-Nile","JP Duminy","Ricky Ponting","Cameron Green","Hardik Pandya"],
+  RCB: ["AB de Villiers","Chris Gayle","Yuzvendra Chahal","Faf du Plessis","Glenn Maxwell","Dale Steyn","Anil Kumble","Daniel Vettori","Dinesh Karthik","Daniel Christian","Tillakaratne Dilshan","Wanindu Hasaranga","Josh Hazlewood","Phil Salt","Virat Kohli","Bhuvneshwar Kumar"],
+  KKR: ["Gautam Gambhir","Andre Russell","Sunil Narine","Yusuf Pathan","Robin Uthappa","Jacques Kallis","Shakib Al Hasan","Brendon McCullum","Brett Lee","Ryan ten Doeschate","Tim Southee","Shane Bond","Manish Pandey","Aaron Finch","Lockie Ferguson","Umesh Yadav","Rajat Bhatia","Brad Haddin"],
+  RR: ["Shane Watson","Ajinkya Rahane","Jos Buttler","Ben Stokes","Rahul Dravid","Steve Smith","Jofra Archer","Brad Hodge","Shane Warne","Sreesanth","Graeme Smith","Ross Taylor","Adam Zampa","Shimron Hetmyer","Riyan Parag","Sanju Samson","Yashasvi Jaiswal","Stuart Binny","Munaf Patel"],
+  SRH: ["David Warner","Kane Williamson","Rashid Khan","Shikhar Dhawan","Bhuvneshwar Kumar","Jonny Bairstow","Darren Sammy","Carlos Brathwaite","Thisara Perera","Mohammad Nabi","Mujeeb Ur Rahman","Mayank Agarwal","Rahul Tripathi","Umran Malik","Pat Cummins","Travis Head","Heinrich Klaasen"],
+  DC: ["Rishabh Pant","Shreyas Iyer","Kagiso Rabada","Chris Morris","AB de Villiers","Virender Sehwag","Gautam Gambhir","Shikhar Dhawan","David Warner","Sourav Ganguly","VVS Laxman","Glenn McGrath","Adam Gilchrist","Andrew Symonds","Anrich Nortje","Ishant Sharma","Amit Mishra","Prithvi Shaw","Axar Patel","Kuldeep Yadav"],
+  PBKS: ["KL Rahul","Chris Gayle","David Miller","Shaun Marsh","Glenn Maxwell","Yuvraj Singh","Irfan Pathan","Praveen Kumar","Hashim Amla","Rishi Dhawan","Mayank Agarwal","Jonny Bairstow","Kagiso Rabada","Sam Curran","Arshdeep Singh","Shreyas Iyer","Marcus Stoinis","Sikandar Raza"],
+  GT: ["Hardik Pandya","Rashid Khan","Shubman Gill","David Miller","Mohammed Shami","Rahul Tewatia","Jos Buttler","Matthew Wade","Sai Sudharsan","Wriddhiman Saha","Noor Ahmad","Kane Williamson","Mohammed Siraj","Prasidh Krishna","Azmatullah Omarzai"],
+  LSG: ["KL Rahul","Quinton de Kock","Marcus Stoinis","Nicholas Pooran","Krunal Pandya","Jason Holder","Mark Wood","Avesh Khan","Ravi Bishnoi","Ayush Badoni","Mayank Yadav","Mitchell Marsh","Rishabh Pant","Devdutt Padikkal","Shardul Thakur","Avesh Khan"]
+};
+
 // ==========================================
 // CREATE UNIQUE PLAYER OBJECTS
 // ==========================================
@@ -1721,6 +1761,9 @@ function createPlayerObjects() {
       rating,
       base,
       team: row[5],
+      historyTeams: Object.keys(FRANCHISE_HISTORY).filter(code =>
+        FRANCHISE_HISTORY[code].includes(name) || row[5] === code
+      ),
       overseas: row[1] !== "India",
       type: role,
       initials: name
@@ -1769,6 +1812,9 @@ const state = {
 
   bid: 0,
   leader: null,
+  youPassed: false,
+  lastYouBid: null,
+  lastAIBid: null,
 
   time: CONFIG.timer,
   running: false,
@@ -1788,6 +1834,7 @@ const state = {
 // ==========================================
 
 const $ = id => document.getElementById(id);
+function setTextIfPresent(id, value) { const el = $(id); if (el) el.textContent = value; }
 
 function money(value) {
   return "₹" + Number(value).toFixed(2) + " Cr";
@@ -1845,22 +1892,13 @@ function createMegaPool() {
 function createFranchisePool(teamName) {
   const selected = TEAMS.find(team => team.name === teamName || team.short === teamName);
   const teamCode = selected ? selected.short : teamName;
-
-  const teamPlayers = PLAYERS.filter(
-    player => player.team === teamCode
+  const teamPlayers = PLAYERS.filter(player =>
+    player.team === teamCode || (player.historyTeams || []).includes(teamCode)
   );
 
-  const otherPlayers = PLAYERS.filter(
-    player => player.team !== teamCode
-  );
-
-  // Selected franchise players get priority.
-  // Global players are also available.
-
-  return shuffleArray([
-    ...teamPlayers,
-    ...shuffleArray(otherPlayers)
-  ]);
+  // Franchise mode is intentionally restricted to players who represented
+  // the selected franchise; no unrelated global players are mixed in.
+  return shuffleArray(uniquePlayers(teamPlayers.map(player => ({ ...player, sold:false, unsold:false }))));
 }
 
 // ==========================================
@@ -1894,6 +1932,9 @@ function resetGameData() {
 
   state.bid = 0;
   state.leader = null;
+  state.youPassed = false;
+  state.lastYouBid = null;
+  state.lastAIBid = null;
   state.time = CONFIG.timer;
   state.running = false;
 
@@ -2009,21 +2050,32 @@ function escapeHTML(value) {
   })[char]);
 }
 
+let speechQueue = [];
+let speechBusy = false;
+
 function speak(message) {
-  if (!state.voice) return;
-  if (!("speechSynthesis" in window)) return;
+  if (!state.voice || !("speechSynthesis" in window)) return;
+  speechQueue.push(String(message));
+  if (speechBusy) return;
+  speakNext();
+}
 
+function speakNext() {
+  if (!state.voice || !("speechSynthesis" in window)) { speechQueue = []; speechBusy = false; return; }
+  const message = speechQueue.shift();
+  if (!message) { speechBusy = false; return; }
+  speechBusy = true;
   try {
-    window.speechSynthesis.cancel();
-
     const utterance = new SpeechSynthesisUtterance(message);
     utterance.lang = "hi-IN";
-    utterance.rate = 1.08;
-    utterance.pitch = 1.12;
+    utterance.rate = 0.91;
+    utterance.pitch = 1.02;
     utterance.volume = 1;
-
+    utterance.onend = () => { speechBusy = false; setTimeout(speakNext, 260); };
+    utterance.onerror = () => { speechBusy = false; setTimeout(speakNext, 180); };
     window.speechSynthesis.speak(utterance);
   } catch (error) {
+    speechBusy = false;
     console.log("Voice unavailable:", error);
   }
 }
@@ -2138,37 +2190,32 @@ function getOverseasCount(side) {
 }
 
 function aiMaximumBid(player) {
-  const side = "ai";
-  const rating = playerRating(player);
-  const base = playerBase(player);
-  const slotsLeft = CONFIG.teamSize - state.squads.ai.length;
-
+  const slotsLeft = remaining("ai");
   if (slotsLeft <= 0) return 0;
 
-  const reserve = Math.max(0, slotsLeft - 1) * 0.5;
-  const usablePurse = Math.max(0, state.purses.ai - reserve);
+  const rating = playerRating(player);
+  const base = playerBase(player);
+  const purse = state.purses.ai;
+  const averageBudget = purse / slotsLeft;
+  const roleNeed = getRolePriority("ai", player);
+  const squadAverage = getSquadAverage("ai");
 
-  let qualityMultiplier = 0.65 + (rating / 100) * 0.65;
-  let roleMultiplier = getRolePriority(side, player);
+  // AI reserves enough money to complete every remaining slot. It will pay
+  // a premium for elite players and urgent missing roles, but avoids panic bids.
+  const reserve = Math.max(0, slotsLeft - 1) * Math.max(0.5, Math.min(2.5, averageBudget * 0.28));
+  const spendable = Math.max(base, purse - reserve);
+  let qualityValue = base + Math.pow(Math.max(0, rating - 55), 1.42) * (CONFIG.purse / 100) * 0.115;
+  let needMultiplier = roleNeed >= 1.4 ? 1.24 : roleNeed >= 1 ? 1.10 : 0.78;
+  if (rating >= 95) needMultiplier *= 1.18;
+  else if (rating >= 90) needMultiplier *= 1.10;
+  else if (rating < 78) needMultiplier *= 0.78;
+  if (squadAverage && rating < squadAverage - 8) qualityValue *= 0.88;
+  if (squadAverage && rating > squadAverage + 8) qualityValue *= 1.08;
+  if (isOverseas(player) && getOverseasCount("ai") >= 4) needMultiplier *= 0.45;
 
-  let maxBid = base * qualityMultiplier * roleMultiplier * 3.2;
-
-  if (rating >= 90) maxBid *= 1.25;
-  if (rating < 65) maxBid *= 0.7;
-
-  if (isOverseas(player) && getOverseasCount(side) >= 4) {
-    maxBid *= 0.45;
-  }
-
-  const average = getSquadAverage(side);
-
-  if (average > rating + 10) maxBid *= 0.75;
-  if (average < rating - 10) maxBid *= 1.12;
-
-  maxBid = Math.max(base, maxBid);
-  maxBid = Math.min(maxBid, usablePurse);
-
-  return roundMoney(maxBid);
+  const strategicCap = Math.max(base, Math.min(spendable, qualityValue * needMultiplier));
+  const budgetCap = Math.max(base, averageBudget * (rating >= 93 ? 2.15 : rating >= 86 ? 1.65 : 1.15));
+  return roundMoney(Math.max(base, Math.min(strategicCap, budgetCap, purse)));
 }
 
 function getBidIncrement() {
@@ -2197,8 +2244,8 @@ function updateUI() {
   setText("youPurse", money(state.purses.you));
   setText("aiPurse", money(state.purses.ai));
 
-  setText("youCount", state.squads.you.length);
-  setText("aiCount", state.squads.ai.length);
+  setText("youCount", `${state.squads.you.length}/${CONFIG.teamSize}`);
+  setText("aiCount", `${state.squads.ai.length}/${CONFIG.teamSize}`);
 
   setText("youSpent", money(state.spent.you));
   setText("aiSpent", money(state.spent.ai));
@@ -2251,8 +2298,12 @@ function updateUI() {
     current ? "LIVE AUCTION" : "AUCTION COMPLETE"
   );
 
-  setText("youSquadCount", state.squads.you.length);
-  setText("aiSquadCount", state.squads.ai.length);
+  setText("youSquadCount", `${state.squads.you.length}/${CONFIG.teamSize}`);
+  setText("aiSquadCount", `${state.squads.ai.length}/${CONFIG.teamSize}`);
+  setText("youLiveBid", state.lastYouBid == null ? "—" : money(state.lastYouBid));
+  setText("aiLiveBid", state.lastAIBid == null ? "—" : money(state.lastAIBid));
+  setText("youBidState", state.youPassed ? "Withdrawn from this lot" : state.leader === "you" ? "You are leading" : "Ready to bid");
+  setText("aiBidState", state.leader === "ai" ? "AI is leading" : state.aiID ? "AI is calculating next bid" : "AI is watching the lot");
 
   const renderSquad = side => {
     return state.squads[side].map((player, index) => `
@@ -2276,34 +2327,29 @@ function updateUI() {
       '<div class="empty-state">No players bought yet</div>';
   }
 
-  const takeBtn = $("takeBtn");
-  if (takeBtn) {
-    takeBtn.disabled = state.leader !== "you" || !current;
-  }
-
   const bidButtons = ["bid05", "bid1", "bid2", "bid5"];
 
   bidButtons.forEach(id => {
     const button = $(id);
     if (button) {
       button.disabled =
-        !current ||
-        sideIsFull("you") ||
-        state.purses.you <= 0;
+        !current || state.youPassed ||
+        sideIsFull("you") || state.purses.you <= 0;
     }
   });
 
   const passBtn = $("passBtn");
-  if (passBtn) passBtn.disabled = !current;
+  if (passBtn) passBtn.disabled = !current || state.youPassed;
 }
 
 function startGame(mode, teamName = null) {
   stopTimers();
 
-  resetGameData();
-
   state.mode = mode;
   state.selectedTeam = teamName;
+  CONFIG.purse = mode === "franchise" ? 50 : 100;
+  CONFIG.teamSize = mode === "franchise" ? 8 : 11;
+  resetGameData();
 
   if (mode === "franchise") {
     state.team = teamName || "YOUR TEAM";
@@ -2347,8 +2393,10 @@ function startGame(mode, teamName = null) {
     ? `${state.team.toUpperCase()} AUCTION`
     : "MEGA AUCTION";
 
-  logEvent("🏏 Auction is starting!");
-  speak("Namaskar dosto! Auction shuru hone wala hai!");
+  setTextIfPresent("youCount", `0/${CONFIG.teamSize}`);
+  setTextIfPresent("aiCount", `0/${CONFIG.teamSize}`);
+  logEvent(`🏏 ${mode === "franchise" ? "Franchise auction" : "Mega auction"} shuru! Purse ${CONFIG.purse} crore, squad ${CONFIG.teamSize} players.`);
+  speak("Namaskar dosto! Swagat hai aaj ke dhamakedaar cricket auction mein. Chaliye, pehla khiladi dekhte hain!");
 
   nextLot();
 }
@@ -2389,11 +2437,14 @@ function nextLot() {
   state.bid = playerBase(player);
   state.leader = null;
   state.lastBidder = null;
+  state.youPassed = false;
+  state.lastYouBid = null;
+  state.lastAIBid = null;
   state.time = CONFIG.timer;
   state.running = true;
 
   logEvent(`🔔 Lot ${state.lot}: ${playerName(player)} is up for auction!`);
-  speak(`Agla khiladi hai ${playerName(player)}! Base price ${money(playerBase(player))} crore!`);
+  speak(`Agla khiladi... ${playerName(player)}! Inka base price hai ${money(playerBase(player))}. Kya koi boli lagayega?`);
 
   updateUI();
   startAuctionTimer();
@@ -2429,7 +2480,7 @@ function resetAuctionTimer() {
 }
 
 function userBid(increase) {
-  if (!state.current || !state.running) return;
+  if (!state.current || !state.running || state.youPassed) return;
   if (sideIsFull("you")) {
     logEvent("⚠️ Your squad is already full!");
     return;
@@ -2450,9 +2501,10 @@ function userBid(increase) {
   state.bid = newBid;
   state.leader = "you";
   state.lastBidder = "you";
+  state.lastYouBid = newBid;
 
   logEvent(`💰 YOU bid ₹${money(newBid)} Cr`);
-  speak("Kya bid aayi hai! Ek zabardast bid!");
+  speak(`Wah! ${money(newBid)} crore ki boli! Kya koi isse aage jayega?`);
 
   resetAuctionTimer();
   updateUI();
@@ -2460,108 +2512,82 @@ function userBid(increase) {
 }
 
 function aiShouldBid(player) {
-  if (!player || !state.running || !state.current) return false;
+  if (!player || !state.running || !state.current || state.leader === "ai") return false;
   if (sideIsFull("ai")) return false;
-
   const nextBid = roundMoney(state.bid + getBidIncrement());
-
   if (!sideCanBid("ai", nextBid)) return false;
-
-  const maximum = aiMaximumBid(player);
-
-  if (nextBid > maximum) return false;
+  if (nextBid > aiMaximumBid(player)) return false;
 
   const rating = playerRating(player);
-  const roleNeed = getRolePriority("ai", player);
-
-  let chance = 0.35 + (rating / 100) * 0.35;
-  chance += (roleNeed - 1) * 0.22;
-
-  if (state.leader === "you") chance += 0.12;
-  if (state.leader === null) chance += 0.08;
-
-  if (isOverseas(player) && getOverseasCount("ai") >= 4) {
-    chance -= 0.35;
-  }
-
-  if (state.purses.ai < CONFIG.purse * 0.2) {
-    chance -= 0.2;
-  }
-
-  chance *= AI_SETTINGS.aggression ?? 1;
-
-  return Math.random() < Math.max(0.08, Math.min(0.92, chance));
+  const need = getRolePriority("ai", player);
+  let chance = 0.72 + Math.max(0, rating - 70) * 0.008 + (need - 1) * 0.16;
+  if (rating >= 94) chance += 0.14;
+  if (state.youPassed) chance = 1;
+  if (isOverseas(player) && getOverseasCount("ai") >= 4) chance -= 0.35;
+  if (remaining("ai") > 0 && state.purses.ai / remaining("ai") < 1.25) chance -= 0.18;
+  return Math.random() < Math.max(0.15, Math.min(0.98, chance));
 }
 
 function scheduleAI() {
   if (state.aiID) clearTimeout(state.aiID);
   state.aiID = null;
-
-  if (!state.running || !state.current) return;
-  if (sideIsFull("ai")) return;
+  if (!state.running || !state.current || sideIsFull("ai") || state.leader === "ai") return;
 
   const player = state.current;
-
-  const delay = randomNumber(1200, 2800);
-
+  const delay = randomNumber(1700, 3100);
   state.aiID = setTimeout(() => {
     state.aiID = null;
+    if (!state.running || state.current !== player || state.leader === "ai") return;
 
-    if (!state.running || state.current !== player) return;
+    if (!aiShouldBid(player)) {
+      if (state.youPassed) {
+        if (state.leader === "you") {
+          state.leader = null;
+          logEvent("🏳️ You withdrew. AI could not beat the current price — player UNSOLD.");
+          speak("Aakhri boli se aage AI nahi jaa payi. Khiladi unsold!");
+        } else {
+          logEvent(`❌ ${playerName(player)} UNSOLD — no team placed a bid.`);
+          speak("Koi boli nahi aayi dosto. Ye khiladi unsold rahe!");
+        }
+        closeLot();
+      }
+      return;
+    }
 
-    if (!aiShouldBid(player)) return;
-
-    const increment = getBidIncrement();
-    const newBid = roundMoney(state.bid + increment);
-
+    const newBid = roundMoney(state.bid + getBidIncrement());
     if (!sideCanBid("ai", newBid)) return;
-
     state.bid = newBid;
     state.leader = "ai";
     state.lastBidder = "ai";
-
+    state.lastAIBid = newBid;
     logEvent(`🤖 AI bid ₹${money(newBid)} Cr`);
-    speak("AI ne lagayi ek aur zabardast boli!");
-
+    speak(`AI ki taraf se ${money(newBid)} crore! Kya koi aur badhayega?`);
     resetAuctionTimer();
     updateUI();
 
-    scheduleAI();
+    // If the human has withdrawn, AI keeps bidding against its own maximum.
+    if (state.youPassed) {
+      state.aiID = setTimeout(() => {
+        state.aiID = null;
+        if (state.running && state.current === player && state.leader === "ai") closeLot();
+      }, 2600);
+    }
   }, delay);
 }
 
 function passAuction() {
-  if (!state.current || !state.running) return;
+  if (!state.current || !state.running || state.youPassed) return;
+  state.youPassed = true;
+  logEvent("🏳️ YOU PASS — you are out of this player's bidding. AI will continue independently.");
+  speak("Aapne pass kar diya hai. Ab dekhte hain AI kitni boli lagati hai!");
 
   if (state.leader === "ai") {
-    logEvent("🏳️ You passed. AI wins this player!");
-    speak("Aapne pass kiya! Khiladi AI ke naam!");
-    closeLot();
-    return;
+    // AI already leads; the user has withdrawn, so the player is awarded to AI.
+    setTimeout(() => { if (state.running && state.leader === "ai") closeLot(); }, 1700);
+  } else {
+    scheduleAI();
   }
-
-  if (state.leader === "you") {
-    logEvent("⏳ You are leading. Wait for the auction timer!");
-    speak("Aap abhi sabse aage hain!");
-    return;
-  }
-
-  logEvent("🏳️ No bids. Player goes unsold!");
-  speak("Koi boli nahi aayi! Khiladi unsold!");
-  closeLot();
-}
-
-function takePlayer() {
-  if (!state.current || !state.running) return;
-
-  if (state.leader !== "you") {
-    logEvent("⚠️ You must be the highest bidder to take this player!");
-    return;
-  }
-
-  logEvent("🔨 SOLD! Player awarded to you!");
-  speak("Bik gaya! Khiladi aapki team mein!");
-  closeLot();
+  updateUI();
 }
 
 function closeLot() {
@@ -2577,14 +2603,17 @@ function closeLot() {
 
   const player = state.current;
 
-  if (state.leader === "you") {
+  if (state.leader === "you" && !state.youPassed) {
     sellPlayer("you", player, state.bid);
+    speak(`Bik gaya! ${playerName(player)} aapki team mein ${money(state.bid)} crore mein!`);
   } else if (state.leader === "ai") {
     sellPlayer("ai", player, state.bid);
+    speak(`Bik gaya! ${playerName(player)} AI ki team mein ${money(state.bid)} crore mein!`);
   } else {
     player.sold = false;
     player.unsold = true;
     logEvent(`❌ ${playerName(player)} went UNSOLD`);
+    speak(`Koi boli nahi aayi. ${playerName(player)} unsold!`);
   }
 
   updateUI();
@@ -2983,11 +3012,11 @@ function showHelp() {
     <div class="help-content">
       <h3>🏏 HOW TO PLAY</h3>
       <p>1. Choose Mega Auction or Franchise Auction.</p>
-      <p>2. Every team starts with ₹100 Crore purse.</p>
+      <p>2. Mega Auction: ₹100 Crore and 11 players. Franchise Auction: ₹50 Crore and 8 players.</p>
       <p>3. Build your squad with ${CONFIG.teamSize} players.</p>
       <p>4. Use +0.5, +1, +2 or +5 Cr to increase your bid.</p>
-      <p>5. Press LE LO when you are the highest bidder.</p>
-      <p>6. Press PASS to leave the current auction.</p>
+      <p>5. Use PASS to withdraw from the current player's bidding. AI keeps making its own decision.</p>
+      <p>6. If nobody buys a player, the player is marked UNSOLD.</p>
       <p>7. Every player auction has a ${CONFIG.timer}-second timer.</p>
       <p>8. AI competes using player quality, role needs and available purse.</p>
       <p>9. At the end, both teams receive an automatic rating out of 100.</p>
@@ -3014,6 +3043,8 @@ function toggleVoice() {
   }
 
   if (!state.voice && "speechSynthesis" in window) {
+    speechQueue = [];
+    speechBusy = false;
     window.speechSynthesis.cancel();
   } else if (state.voice) {
     speak("Auctioneer voice is now on!");
@@ -3086,10 +3117,6 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 
   // PLAYER DECISIONS
-  onClick("takeBtn", function () {
-    takePlayer();
-  });
-
   onClick("passBtn", function () {
     passAuction();
   });
