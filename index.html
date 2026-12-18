@@ -1,1979 +1,2135 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080d18">
-<title>1LION Cricket Auction Ultimate</title>
+<title>1LION Cricket Auction</title>
 
 <style>
-:root {
+:root{
+  --gold:#e8b84c;
+  --gold2:#ffdc83;
   --bg:#080d18;
-  --panel:#111c2e;
-  --gold:#f7c85b;
-  --white:#f5f7fc;
-  --muted:#9aadc7;
-  --line:#2b405e;
-  --blue:#347ff0;
-  --red:#ef5369;
-  --green:#3bd49a;
+  --panel:#111b2d;
+  --panel2:#17243a;
+  --text:#f4f5f8;
+  --muted:#9eabc0;
+  --green:#24d18a;
+  --red:#ff5967;
+  --line:rgba(255,255,255,.1);
 }
-
-* { box-sizing:border-box; }
-
-body {
+*{box-sizing:border-box}
+body{
   margin:0;
+  background:
+    radial-gradient(circle at 50% -10%,#263858 0,transparent 40%),
+    var(--bg);
+  color:var(--text);
+  font-family:Arial,Helvetica,sans-serif;
   min-height:100vh;
-  background:radial-gradient(ellipse at top,#263b5a,#080d18 75%);
-  color:var(--white);
-  font-family:Arial, sans-serif;
 }
-
-button {
-  font:inherit;
-  cursor:pointer;
-}
-
-button:disabled {
-  opacity:.4;
-  cursor:not-allowed;
-}
-
-.hidden { display:none!important; }
-
-.app {
-  max-width:1200px;
-  margin:auto;
-  padding:12px;
-}
-
-.panel {
-  background:linear-gradient(145deg,#192a42,#0e192a);
-  border:1px solid var(--line);
-  border-radius:17px;
-  box-shadow:0 12px 35px #0006;
-}
-
-header {
+button{font:inherit;cursor:pointer}
+button:disabled{opacity:.35;cursor:not-allowed}
+.hidden{display:none!important}
+header{
   display:flex;
-  justify-content:space-between;
   align-items:center;
-  padding:10px 2px 18px;
+  justify-content:space-between;
+  padding:15px 5%;
+  border-bottom:1px solid var(--line);
+  background:rgba(8,13,24,.9);
+  position:sticky;
+  top:0;
+  z-index:10;
 }
-
-.logo {
+.brand{
   color:var(--gold);
-  font-size:23px;
-  font-weight:1000;
-  letter-spacing:1px;
-}
-
-.logo span { color:white; }
-
-.tag {
-  color:#a9bad2;
-  font-size:10px;
+  font-size:21px;
+  font-weight:900;
   letter-spacing:2px;
-  font-weight:bold;
 }
-
-.hero {
-  text-align:center;
-  padding:35px 18px;
-}
-
-.kicker {
-  color:var(--gold);
-  font-size:12px;
-  letter-spacing:3px;
-  font-weight:bold;
-}
-
-.hero h1 {
-  font-size:clamp(32px,6vw,58px);
-  margin:14px 0;
-}
-
-.hero h1 em {
-  color:var(--gold);
-  font-style:normal;
-}
-
-.hero p {
+.brand small{
+  display:block;
   color:var(--muted);
-  line-height:1.6;
-  max-width:650px;
-  margin:0 auto 25px;
+  font-size:9px;
+  letter-spacing:3px;
+  margin-top:3px;
 }
-
-.mode-grid {
+.header-tag{
+  color:var(--gold2);
+  font-size:11px;
+  font-weight:bold;
+  letter-spacing:2px;
+}
+main{
+  width:min(1180px,94%);
+  margin:28px auto 50px;
+}
+.hero{
+  text-align:center;
+  padding:35px 10px 25px;
+}
+.hero-logo{
+  font-size:clamp(35px,7vw,65px);
+  font-weight:1000;
+  letter-spacing:3px;
+  color:var(--gold);
+  text-shadow:0 5px 30px #a16b1c55;
+}
+.hero p{
+  color:var(--muted);
+  letter-spacing:3px;
+  font-size:12px;
+}
+.gold-line{
+  height:2px;
+  width:100px;
+  margin:20px auto;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+}
+.section-title{
+  text-align:center;
+  color:var(--gold2);
+  font-size:13px;
+  letter-spacing:3px;
+  margin:25px 0;
+}
+.mode-grid{
   display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:15px;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:18px;
   max-width:850px;
   margin:auto;
 }
-
-.mode-card {
-  text-align:left;
-  padding:22px;
-  min-height:180px;
-  border-radius:16px;
-  border:1px solid #405572;
-  background:linear-gradient(145deg,#203552,#101c30);
+.mode-card{
+  min-height:190px;
+  padding:25px;
+  border:1px solid #b98b3b66;
+  border-radius:17px;
+  background:linear-gradient(145deg,#1b2b45,#101827);
   color:white;
+  text-align:left;
   transition:.2s;
 }
-
-.mode-card:hover {
-  transform:translateY(-3px);
+.mode-card:hover{
+  transform:translateY(-4px);
   border-color:var(--gold);
+  box-shadow:0 10px 35px #0007;
 }
-
-.mode-card .emoji { font-size:32px; }
-
-.mode-card h2 {
-  margin:12px 0 7px;
+.mode-icon{font-size:34px}
+.mode-card h2{
+  margin:15px 0 8px;
+  color:var(--gold2);
+  font-size:21px;
 }
-
-.mode-card p {
-  font-size:12px;
-  color:#b3c3d9;
+.mode-card p{
+  color:var(--muted);
   line-height:1.5;
-}
-
-.mode-card strong {
-  display:block;
-  margin-top:15px;
-  color:var(--gold);
-  font-size:12px;
-}
-
-.section-head {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin:25px 0 12px;
-}
-
-.team-grid {
-  display:grid;
-  grid-template-columns:repeat(5,1fr);
-  gap:10px;
-}
-
-.team {
-  padding:15px 5px;
-  border-radius:12px;
-  border:1px solid var(--line);
-  background:#13233a;
-  color:white;
-  text-align:center;
-}
-
-.team:hover {
-  border-color:var(--gold);
-  transform:translateY(-2px);
-}
-
-.team b {
-  display:block;
-  font-size:20px;
-}
-
-.team span {
-  display:block;
-  font-size:10px;
-  margin-top:5px;
-  color:#bdcbe0;
-}
-
-.note {
-  text-align:center;
-  color:#8195b1;
-  font-size:11px;
-  margin:15px 0;
-}
-
-.game-head {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:8px;
-  margin-bottom:12px;
-}
-
-.back,.sound {
-  background:#1b2d46;
-  border:1px solid #435a78;
-  color:white;
-  border-radius:9px;
-  padding:10px 12px;
-  font-weight:bold;
-  font-size:12px;
-}
-
-.game-title {
-  color:var(--gold);
-  font-weight:bold;
-  text-align:center;
   font-size:13px;
 }
-
-.scorebar {
+.mode-card strong{
+  display:inline-block;
+  margin-top:10px;
+  color:var(--green);
+}
+.picker-panel{
+  max-width:850px;
+  margin:20px auto;
+  padding:22px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:16px;
+}
+.team-grid{
   display:grid;
-  grid-template-columns:1fr auto 1fr;
-  gap:9px;
-  margin-bottom:12px;
-}
-
-.score {
-  padding:12px;
-  border-radius:13px;
-  text-align:center;
-  background:linear-gradient(140deg,#205eb2,#153867);
-  border:1px solid #4775b3;
-}
-
-.score.ai {
-  background:linear-gradient(140deg,#a02d43,#541d34);
-  border-color:#8e4052;
-}
-
-.score small {
-  display:block;
-  font-size:10px;
-  font-weight:bold;
-}
-
-.score strong {
-  display:block;
-  font-size:clamp(22px,5vw,32px);
-  margin-top:4px;
-}
-
-.teamlabel {
-  font-size:10px;
-  margin-top:4px;
-}
-
-.roundbox {
-  display:grid;
-  place-content:center;
-  text-align:center;
-  color:var(--gold);
-  font-size:11px;
-  font-weight:bold;
-}
-
-.roundbox strong { font-size:20px; }
-
-.layout {
-  display:grid;
-  grid-template-columns:minmax(0,1fr) 280px;
+  grid-template-columns:repeat(2,minmax(0,1fr));
   gap:12px;
 }
-
-.stage {
-  padding:17px;
-  position:relative;
+.team-card{
+  padding:18px 10px;
+  background:var(--panel2);
+  border:1px solid var(--line);
+  color:white;
+  border-radius:12px;
+  font-weight:bold;
+  text-align:center;
 }
-
-.stage-head {
+.team-card:hover{
+  border-color:var(--gold);
+  color:var(--gold2);
+}
+.team-card small{
+  display:block;
+  margin-top:7px;
+  color:var(--muted);
+  font-size:10px;
+}
+.primary-btn{
+  border:0;
+  padding:13px 20px;
+  border-radius:10px;
+  background:linear-gradient(135deg,var(--gold2),#c18a2e);
+  color:#17120a;
+  font-weight:900;
+}
+.secondary-btn{
+  border:1px solid var(--line);
+  padding:11px 17px;
+  border-radius:10px;
+  background:#202d42;
+  color:white;
+  font-weight:bold;
+}
+.game-top{
   display:flex;
   justify-content:space-between;
   align-items:center;
-}
-
-.lot {
-  color:var(--gold);
-  font-size:11px;
-  font-weight:bold;
-}
-
-.timer {
-  background:#3b2b18;
-  color:var(--gold);
-  padding:8px 12px;
-  border-radius:20px;
-  font-size:12px;
-  font-weight:bold;
-}
-
-.timer.danger {
-  background:#59202c;
-  color:#ffb7c0;
-}
-
-.player-card {
-  display:grid;
-  grid-template-columns:140px 1fr;
-  gap:17px;
-  align-items:center;
-  margin:22px auto 15px;
-  max-width:600px;
-}
-
-.portrait {
-  width:140px;
-  height:155px;
-  border-radius:15px;
-  border:2px solid #c89d47;
-  background:linear-gradient(145deg,#354d6c,#142238);
-  display:grid;
-  place-items:center;
-}
-
-.initials {
-  font-size:38px;
-  font-weight:1000;
-  color:var(--gold);
-}
-
-.player-info h2 {
-  font-size:clamp(23px,5vw,35px);
-  margin:0 0 7px;
-}
-
-.country {
-  color:#b8c8dd;
-  font-size:12px;
-}
-
-.role {
-  display:inline-block;
-  margin-top:9px;
-  padding:6px 9px;
-  border-radius:6px;
-  background:#293d59;
-  font-size:10px;
-  font-weight:bold;
-}
-
-.chips {
-  display:flex;
-  gap:6px;
+  gap:12px;
   flex-wrap:wrap;
-  margin-top:10px;
+  margin-bottom:18px;
 }
-
-.chips span {
-  font-size:10px;
-  background:#1b2c44;
-  padding:5px 7px;
-  border-radius:6px;
+.game-title{
+  color:var(--gold2);
+  font-size:21px;
+  font-weight:900;
+  letter-spacing:2px;
 }
-
-.stats {
+.top-actions{display:flex;gap:8px;flex-wrap:wrap}
+.small-btn{
+  background:#1c2a40;
+  border:1px solid var(--line);
+  color:white;
+  border-radius:9px;
+  padding:9px 12px;
+  font-size:12px;
+  font-weight:bold;
+}
+.score-grid{
   display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:8px;
-  margin-top:12px;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  margin-bottom:14px;
 }
-
-.stat {
-  padding:12px 5px;
-  text-align:center;
-  border-radius:10px;
-  background:#0c1728;
+.score-card{
+  padding:16px;
+  border-radius:14px;
+  background:linear-gradient(145deg,#192a43,#101a2b);
   border:1px solid var(--line);
 }
-
-.stat small {
-  display:block;
-  font-size:9px;
-  color:#9fb2ca;
+.score-card.ai{border-color:#a95a6380}
+.score-name{
+  font-size:12px;
+  letter-spacing:1px;
+  color:var(--muted);
   font-weight:bold;
 }
-
-.stat strong {
-  display:block;
-  margin-top:6px;
-  font-size:22px;
+.purse{
+  font-size:clamp(21px,4vw,30px);
+  color:var(--gold2);
+  font-weight:900;
+  margin:8px 0;
 }
-
-.stat.gold strong { color:var(--gold); }
-
-.leader {
-  text-align:center;
-  margin:15px 0 8px;
-  min-height:23px;
-  font-weight:bold;
+.score-meta{
+  font-size:12px;
+  color:var(--muted);
 }
-
-.youlead { color:#80b9ff; }
-.ailead { color:#ff899b; }
-
-.warning {
-  text-align:center;
-  color:var(--gold);
-  font-size:11px;
-  min-height:18px;
-}
-
-.bid-controls {
+.auction-layout{
   display:grid;
-  grid-template-columns:repeat(5,1fr);
-  gap:7px;
-  margin-top:10px;
+  grid-template-columns:minmax(0,1.5fr) minmax(250px,.8fr);
+  gap:15px;
 }
-
-.bid {
-  padding:12px 3px;
-  min-height:56px;
-  border-radius:10px;
-  color:white;
-  font-size:clamp(12px,2.5vw,17px);
+.panel{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:15px;
+  padding:18px;
+}
+.panel-heading{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  color:var(--gold2);
+  font-size:12px;
+  letter-spacing:2px;
   font-weight:bold;
-  background:linear-gradient(145deg,#3989ff,#1855bd);
-  border:1px solid #75aaff;
+  margin-bottom:16px;
 }
-
-.bid.take {
-  background:linear-gradient(145deg,#ffdc83,#e9a82d);
-  color:#2c210b;
-  border-color:#ffe4a4;
+.timer-pill{
+  padding:8px 13px;
+  border-radius:30px;
+  background:#263850;
+  color:var(--green);
+  font-size:14px;
+  font-weight:900;
 }
-
-.actions {
+.timer-pill.danger{
+  background:#57212b;
+  color:#ff8791;
+}
+.player-card{
+  text-align:center;
+  padding:20px 10px;
+  background:linear-gradient(145deg,#1d304b,#111a2a);
+  border:1px solid #d6a94c55;
+  border-radius:13px;
+}
+.player-avatar{
+  width:75px;
+  height:75px;
+  margin:0 auto 12px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  background:linear-gradient(145deg,#f6d17b,#9e681e);
+  color:#241708;
+  font-size:24px;
+  font-weight:1000;
+}
+.player-name{
+  font-size:clamp(22px,4vw,30px);
+  font-weight:900;
+}
+.player-info{
+  color:var(--muted);
+  font-size:12px;
+  margin:8px 0;
+}
+.chips{
   display:flex;
   justify-content:center;
-  gap:9px;
+  flex-wrap:wrap;
+  gap:7px;
+  margin:13px 0;
+}
+.chips span{
+  background:#26374e;
+  padding:6px 10px;
+  border-radius:20px;
+  font-size:11px;
+  color:#dce5f3;
+}
+.price-row{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-top:15px;
+}
+.price-box{
+  padding:12px;
+  border-radius:10px;
+  background:#0c1422;
+}
+.price-box small{
+  color:var(--muted);
+  font-size:10px;
+  display:block;
+  margin-bottom:6px;
+}
+.price-box strong{
+  color:var(--gold2);
+  font-size:17px;
+}
+.leader-text{
+  text-align:center;
+  margin:15px 0;
+  font-weight:bold;
+  font-size:13px;
+  color:var(--muted);
+}
+.you-leading{color:var(--green)!important}
+.ai-leading{color:#ff8791!important}
+.bid-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:8px;
+  margin-top:15px;
+}
+.bid-btn{
+  border:1px solid #b98b3b88;
+  background:#25344a;
+  color:var(--gold2);
+  border-radius:9px;
+  padding:13px 3px;
+  font-size:13px;
+  font-weight:900;
+}
+.bid-btn:hover:not(:disabled){
+  background:#735522;
+  color:white;
+}
+.action-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
   margin-top:12px;
 }
-
-.textbtn {
-  background:transparent;
-  border:1px solid #405773;
-  color:#b9c8dc;
-  border-radius:8px;
-  padding:10px 15px;
-  font-size:11px;
-  font-weight:bold;
+.take-btn,.pass-btn{
+  border:0;
+  padding:15px 8px;
+  border-radius:10px;
+  font-weight:1000;
+  font-size:14px;
 }
-
-.side {
+.take-btn{
+  background:linear-gradient(135deg,#3be4a0,#159965);
+  color:#06291b;
+}
+.pass-btn{
+  background:linear-gradient(135deg,#ff7780,#bd3448);
+  color:white;
+}
+.warning{
+  min-height:18px;
+  margin-top:10px;
+  text-align:center;
+  font-size:11px;
+  color:var(--muted);
+}
+.side-stack{
   display:flex;
   flex-direction:column;
-  gap:12px;
+  gap:15px;
 }
-
-.side-card { padding:13px; }
-
-.side-title {
+.squad-list{
   display:flex;
-  justify-content:space-between;
-  font-size:12px;
-  font-weight:bold;
-  margin-bottom:10px;
-}
-
-.side-title span { color:var(--gold); }
-
-.squad {
-  display:grid;
-  gap:6px;
-  max-height:230px;
-  overflow:auto;
-}
-
-.empty {
-  color:#8498b2;
-  text-align:center;
-  font-size:11px;
-  padding:16px 4px;
-}
-
-.squad-item {
-  display:flex;
-  justify-content:space-between;
+  flex-direction:column;
   gap:7px;
-  padding:8px;
-  background:#0c1728;
-  border-radius:7px;
-  font-size:10px;
+  max-height:220px;
+  overflow:auto;
 }
-
-.squad-item b { color:#f0d58c; }
-
-.budget {
+.squad-player{
   display:flex;
   justify-content:space-between;
-  color:#9fb2ca;
-  font-size:10px;
-  padding-top:9px;
+  gap:8px;
+  padding:9px;
+  border-radius:8px;
+  background:#1b2a40;
+  font-size:12px;
 }
-
-.budget b { color:white; }
-
-.log {
-  max-height:180px;
-  overflow:auto;
-  display:grid;
-  gap:6px;
-}
-
-.log-item {
-  font-size:10px;
-  color:#b5c4d8;
-  padding:7px;
-  background:#0c1728;
-  border-radius:5px;
-  line-height:1.5;
-}
-
-.log-item strong { color:#f2d58d; }
-
-.tip {
+.squad-player b{color:var(--gold2)}
+.empty{
+  color:var(--muted);
+  font-size:12px;
   text-align:center;
-  font-size:10px;
-  color:#8195ad;
-  margin-top:12px;
-  line-height:1.5;
+  padding:15px 5px;
 }
-
-.overlay {
+.log-list{
+  max-height:220px;
+  overflow:auto;
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+}
+.log-item{
+  padding:9px;
+  background:#1b293d;
+  border-left:2px solid var(--gold);
+  border-radius:5px;
+  color:#d6dfed;
+  font-size:11px;
+  line-height:1.4;
+}
+.overlay{
   position:fixed;
   inset:0;
-  background:#030712e8;
-  z-index:20;
-  display:none;
+  z-index:50;
+  display:grid;
   place-items:center;
-  padding:16px;
+  padding:15px;
+  background:#000b;
 }
-
-.modal {
-  width:min(480px,100%);
-  background:linear-gradient(145deg,#1d304a,#101a2b);
-  border:1px solid #a48246;
-  border-radius:18px;
-  padding:24px;
+.modal{
+  width:min(440px,100%);
+  padding:25px;
   text-align:center;
+  border-radius:18px;
+  border:1px solid #d8a74788;
+  background:#142137;
+  box-shadow:0 20px 70px #000b;
 }
-
-.medal { font-size:45px; }
-
-.modal h2 {
-  color:var(--gold);
-}
-
-.modal p {
-  color:#bac8dc;
-  font-size:13px;
+.modal-medal{font-size:45px}
+.modal h2{color:var(--gold2)}
+.modal-body{
+  color:#d1d9e6;
   line-height:1.7;
+  font-size:13px;
 }
-
-.modal button {
-  border:0;
-  border-radius:9px;
-  background:linear-gradient(145deg,#ffdc83,#e9a82d);
-  padding:12px 20px;
-  font-weight:bold;
-  margin:5px;
+.modal-actions{
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:20px;
 }
-
-.modal button.alt {
-  background:#273c59;
-  color:white;
-  border:1px solid #536987;
+.footer{
+  text-align:center;
+  color:#64748b;
+  font-size:10px;
+  letter-spacing:2px;
+  padding:25px 10px;
 }
-
-.toast {
-  position:fixed;
-  bottom:18px;
-  left:50%;
-  transform:translate(-50%,20px);
-  opacity:0;
-  pointer-events:none;
-  background:#f3d17b;
-  color:#241b0a;
-  padding:11px 16px;
-  border-radius:9px;
-  font-weight:bold;
-  font-size:12px;
-  z-index:30;
+@media(max-width:720px){
+  main{width:94%;margin-top:15px}
+  .auction-layout{grid-template-columns:1fr}
+  .mode-grid{grid-template-columns:1fr}
+  .mode-card{min-height:155px}
+  .score-card{padding:12px}
+  .panel{padding:13px}
+  .game-title{font-size:17px}
 }
-
-.toast.show {
-  opacity:1;
-  transform:translate(-50%,0);
-}
-
-@media(max-width:780px) {
-  .layout { grid-template-columns:1fr; }
-  .side {
-    display:grid;
-    grid-template-columns:1fr 1fr;
-  }
-  .side-card.feed { grid-column:1/-1; }
-}
-
-@media(max-width:540px) {
-  .app { padding:9px; }
-  .hero { padding:25px 12px; }
-  .mode-grid { grid-template-columns:1fr; }
-  .mode-card { min-height:145px; }
-  .team-grid { grid-template-columns:repeat(2,1fr); }
-  .stage { padding:13px 10px; }
-  .player-card {
-    grid-template-columns:105px 1fr;
-    gap:12px;
-  }
-  .portrait {
-    width:105px;
-    height:125px;
-  }
-  .player-info h2 { font-size:22px; }
-  .bid-controls { gap:5px; }
-  .bid { font-size:12px; }
-  .side { grid-template-columns:1fr; }
-  .side-card.feed { grid-column:auto; }
+@media(max-width:380px){
+  .bid-btn{font-size:11px;padding:12px 1px}
+  .team-grid{grid-template-columns:1fr 1fr}
+  .brand{font-size:17px}
 }
 </style>
 </head>
 
 <body>
-<div class="app">
 
 <header>
-  <div>
-    <div class="logo">🦁 1LION <span>AUCTION</span></div>
-    <div class="tag">THE ULTIMATE CRICKET BATTLE</div>
+  <div class="brand">
+    1LION
+    <small>CRICKET AUCTION</small>
   </div>
-  <div class="tag">YOU <span style="color:var(--gold)">VS</span> AI</div>
+  <div class="header-tag">ULTIMATE AUCTION</div>
 </header>
 
+<main>
+
+<!-- HOME SCREEN -->
 <section id="home">
-  <div class="panel hero">
-    <div class="kicker">SEASON 2027 • ULTIMATE AUCTION ARENA</div>
-
-    <h1>BUILD YOUR <em>CHAMPIONS</em></h1>
-
-    <p>
-      Pick your auction universe, battle a smarter rival
-      and build a legendary squad. Every bid matters.
-      Every player has a price.
-    </p>
-
-    <div class="mode-grid">
-      <button class="mode-card" id="megaBtn">
-        <div class="emoji">🏆</div>
-        <h2>MEGA AUCTION</h2>
-        <p>
-          Start from zero. Compete for active superstars,
-          international players and cricket legends.
-        </p>
-        <strong>₹100 CRORE PURSE →</strong>
-      </button>
-
-      <button class="mode-card" id="franchiseBtn">
-        <div class="emoji">⚡</div>
-        <h2>FRANCHISE AUCTION</h2>
-        <p>
-          Choose your IPL identity. Your team's stars
-          and former heroes join the auction pool.
-        </p>
-        <strong>CHOOSE YOUR TEAM →</strong>
-      </button>
-    </div>
+  <div class="hero">
+    <div class="hero-logo">1LION AUCTION</div>
+    <div class="gold-line"></div>
+    <p>BUILD YOUR DREAM CRICKET TEAM</p>
   </div>
 
-  <div id="picker" class="hidden">
-    <div class="section-head">
-      <h3>CHOOSE YOUR IPL FRANCHISE</h3>
-      <small>You'll face a rival franchise</small>
-    </div>
-    <div class="team-grid" id="teamGrid"></div>
-  </div>
+  <div class="section-title">SELECT AUCTION MODE</div>
 
-  <div class="note">
-    Single Player • Competitive AI • Hindi Commentary
-    • 8-player squads • ₹100 Cr each
+  <div class="mode-grid">
+    <button type="button" class="mode-card" id="megaBtn">
+      <div class="mode-icon">🏆</div>
+      <h2>MEGA AUCTION</h2>
+      <p>Build your dream team with an international player pool and legendary stars.</p>
+      <strong>₹100 CR PURSE →</strong>
+    </button>
+
+    <button type="button" class="mode-card" id="franchiseBtn">
+      <div class="mode-icon">🛡️</div>
+      <h2>FRANCHISE AUCTION</h2>
+      <p>Choose your favourite IPL franchise and compete against an AI rival.</p>
+      <strong>SELECT YOUR TEAM →</strong>
+    </button>
   </div>
 </section>
 
+<!-- FRANCHISE PICKER -->
+<section id="picker" class="hidden">
+  <div class="picker-panel">
+    <div class="panel-heading">
+      <span>CHOOSE YOUR FRANCHISE</span>
+      <button type="button" class="small-btn" id="backBtn">← BACK</button>
+    </div>
+    <div id="teamGrid" class="team-grid"></div>
+  </div>
+</section>
+
+<!-- AUCTION GAME -->
 <section id="game" class="hidden">
 
-  <div class="game-head">
-    <button class="back" id="backBtn">← MENU</button>
+  <div class="game-top">
     <div class="game-title" id="gameTitle">MEGA AUCTION</div>
-    <button class="sound" id="soundBtn">🔊 VOICE ON</button>
-  </div>
-
-  <div class="scorebar">
-    <div class="score">
-      <small>🦁 YOU</small>
-      <strong id="youPurse">₹100 Cr</strong>
-      <div class="teamlabel" id="youTeam">YOUR SQUAD</div>
-    </div>
-
-    <div class="roundbox">
-      LOT
-      <strong id="lotNo">01</strong>
-      <span id="lotTotal">/ --</span>
-    </div>
-
-    <div class="score ai">
-      <small>🤖 AI RIVAL</small>
-      <strong id="aiPurse">₹100 Cr</strong>
-      <div class="teamlabel" id="aiTeam">AI SQUAD</div>
+    <div class="top-actions">
+      <button type="button" class="small-btn" id="soundBtn">🔊 VOICE ON</button>
+      <button type="button" class="small-btn" id="helpBtn">HOW TO PLAY</button>
+      <button type="button" class="small-btn" id="homeBtn">⌂ HOME</button>
     </div>
   </div>
 
-  <div class="layout">
+  <div class="score-grid">
+    <div class="score-card">
+      <div class="score-name" id="youTeam">YOUR TEAM</div>
+      <div class="purse" id="youPurse">₹100.0 Cr</div>
+      <div class="score-meta">
+        Players: <b id="youCount">0</b>/8
+        · Spent: <b id="youSpent">₹0.0 Cr</b>
+      </div>
+    </div>
 
-    <main class="panel stage">
+    <div class="score-card ai">
+      <div class="score-name" id="aiTeam">AI TEAM</div>
+      <div class="purse" id="aiPurse">₹100.0 Cr</div>
+      <div class="score-meta">
+        Players: <b id="aiCount">0</b>/8
+        · Spent: <b id="aiSpent">₹0.0 Cr</b>
+      </div>
+    </div>
+  </div>
 
-      <div class="stage-head">
-        <div class="lot" id="lotLabel">PLAYER LOT • MARQUEE</div>
-        <div class="timer" id="timerPill">⏱ 15 SEC</div>
+  <div class="auction-layout">
+
+    <div class="panel">
+      <div class="panel-heading">
+        <span>LIVE PLAYER AUCTION</span>
+        <span class="timer-pill" id="timerPill">10s</span>
       </div>
 
       <div class="player-card">
-        <div class="portrait">
-          <div class="initials" id="initials">?</div>
-        </div>
-
+        <div class="player-avatar" id="initials">P</div>
+        <div class="player-name" id="playerName">PLAYER NAME</div>
         <div class="player-info">
-          <h2 id="playerName">Player Name</h2>
-          <div class="country" id="playerCountry">Country</div>
-          <span class="role" id="playerRole">BATTER</span>
-          <div class="chips" id="chips"></div>
+          <span id="playerCountry">Country</span>
+          ·
+          <span id="playerRole">Role</span>
+        </div>
+
+        <div class="chips" id="chips"></div>
+
+        <div class="price-row">
+          <div class="price-box">
+            <small>BASE PRICE</small>
+            <strong id="basePrice">₹0.5 Cr</strong>
+          </div>
+          <div class="price-box">
+            <small>CURRENT BID</small>
+            <strong id="currentBid">No bids yet</strong>
+          </div>
+        </div>
+
+        <div class="leader-text" id="leaderText">
+          Waiting for opening bid
+        </div>
+
+        <div class="panel-heading">
+          <span id="lotLabel">PLAYER AUCTION</span>
+          <span>LOT <b id="lotNo">0</b>/<b id="lotTotal">0</b></span>
+        </div>
+
+        <div class="bid-grid">
+          <button type="button" class="bid-btn" id="bid05">+0.5 Cr</button>
+          <button type="button" class="bid-btn" id="bid1">+1 Cr</button>
+          <button type="button" class="bid-btn" id="bid2">+2 Cr</button>
+          <button type="button" class="bid-btn" id="bid5">+5 Cr</button>
+        </div>
+
+        <div class="action-grid">
+          <button type="button" class="take-btn" id="takeBtn">✓ LE LO</button>
+          <button type="button" class="pass-btn" id="passBtn">✕ PASS</button>
+        </div>
+
+        <div class="warning" id="warningText">
+          Choose your bid and compete with AI.
+        </div>
+      </div>
+    </div>
+
+    <div class="side-stack">
+
+      <div class="panel">
+        <div class="panel-heading">
+          <span>YOUR SQUAD</span>
+          <span id="youSquadCount">0/8</span>
+        </div>
+        <div class="squad-list" id="youList">
+          <div class="empty">No players bought yet</div>
         </div>
       </div>
 
-      <div class="stats">
-        <div class="stat">
-          <small>BASE PRICE</small>
-          <strong id="basePrice">₹1 Cr</strong>
+      <div class="panel">
+        <div class="panel-heading">
+          <span>AI SQUAD</span>
+          <span id="aiSquadCount">0/8</span>
         </div>
-
-        <div class="stat gold">
-          <small>COUNTDOWN</small>
-          <strong id="timerNumber">15</strong>
-        </div>
-
-        <div class="stat">
-          <small>CURRENT BID</small>
-          <strong id="currentBid">—</strong>
+        <div class="squad-list" id="aiList">
+          <div class="empty">No players bought yet</div>
         </div>
       </div>
 
-      <div class="leader" id="leaderText">
-        Bidding starts now!
-      </div>
-
-      <div class="warning" id="warningText"></div>
-
-      <div class="bid-controls">
-        <button class="bid" id="bid05">+₹0.5</button>
-        <button class="bid" id="bid1">+₹1</button>
-        <button class="bid" id="bid2">+₹2</button>
-        <button class="bid" id="bid5">+₹5</button>
-        <button class="bid take" id="takeBtn">LE LO</button>
-      </div>
-
-      <div class="actions">
-        <button class="textbtn" id="passBtn">PASS THIS PLAYER</button>
-        <button class="textbtn" id="helpBtn">HOW TO PLAY</button>
-      </div>
-
-      <div class="tip">
-        Bid to challenge the AI. When you're leading,
-        press LE LO to sign immediately or let the countdown finish.
-      </div>
-
-    </main>
-
-    <aside class="side">
-
-      <div class="panel side-card">
-        <div class="side-title">
-          🦁 YOUR SQUAD
-          <span id="youCount">0/8</span>
+      <div class="panel">
+        <div class="panel-heading">
+          <span>LIVE AUCTION FEED</span>
         </div>
-
-        <div class="squad" id="youList">
-          <div class="empty">Your signings will appear here.</div>
-        </div>
-
-        <div class="budget">
-          <span>Spent</span>
-          <b id="youSpent">₹0 Cr</b>
-        </div>
-      </div>
-
-      <div class="panel side-card">
-        <div class="side-title">
-          🤖 AI SQUAD
-          <span id="aiCount">0/8</span>
-        </div>
-
-        <div class="squad" id="aiList">
-          <div class="empty">AI signings will appear here.</div>
-        </div>
-
-        <div class="budget">
-          <span>Spent</span>
-          <b id="aiSpent">₹0 Cr</b>
-        </div>
-      </div>
-
-      <div class="panel side-card feed">
-        <div class="side-title">
-          📢 AUCTION LIVE FEED
-          <span>LIVE</span>
-        </div>
-
-        <div class="log" id="liveLog">
+        <div class="log-list" id="liveLog">
           <div class="empty">Auction updates will appear here.</div>
         </div>
       </div>
 
-    </aside>
+    </div>
   </div>
 </section>
-</div>
 
-<div class="overlay" id="overlay">
+</main>
+
+<!-- RESULT / HELP MODAL -->
+<div id="overlay" class="overlay hidden">
   <div class="modal">
-    <div class="medal" id="modalMedal">🏆</div>
-    <h2 id="modalTitle">Auction complete!</h2>
-    <p id="modalBody"></p>
-    <button id="playAgain">PLAY AGAIN</button>
-    <button class="alt" id="homeBtn">MAIN MENU</button>
+    <div class="modal-medal" id="modalMedal">🏆</div>
+    <h2 id="modalTitle">AUCTION COMPLETED</h2>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-actions">
+      <button type="button" class="primary-btn" id="playAgain">PLAY AGAIN</button>
+      <button type="button" class="secondary-btn" id="modalHomeBtn">HOME</button>
+    </div>
   </div>
 </div>
 
-<div class="toast" id="toast"></div>
+<footer class="footer">
+  1LION CRICKET AUCTION · BUILD YOUR LEGACY
+</footer>
 
-<!-- PART 2 WILL CONTINUE HERE -->
- <script>
+  <script>
 "use strict";
 
-/* ==========================================
-   1LION CRICKET AUCTION
-   PART 2 — PLAYER DATABASE AND SETUP
-========================================== */
+/* ========== GAME SETTINGS ========== */
+
+const CONFIG = {
+    purse: 100,
+    teamSize: 8,
+    timer: 10,
+    minimumBid: 0.5
+};
 
 const $ = id => document.getElementById(id);
 
 const TEAMS = [
-  ["CSK","Chennai Super Kings","#e6bd36","MI"],
-  ["MI","Mumbai Indians","#3b83e8","CSK"],
-  ["RCB","Royal Challengers Bengaluru","#e0444c","CSK"],
-  ["KKR","Kolkata Knight Riders","#9b78d5","SRH"],
-  ["SRH","Sunrisers Hyderabad","#f18b37","KKR"],
-  ["RR","Rajasthan Royals","#e875b2","GT"],
-  ["DC","Delhi Capitals","#438de2","PBKS"],
-  ["PBKS","Punjab Kings","#d94757","DC"],
-  ["GT","Gujarat Titans","#6d91ae","RR"],
-  ["LSG","Lucknow Super Giants","#55b6bf","RCB"]
+    {name:"CSK",full:"Chennai Super Kings"},
+    {name:"MI",full:"Mumbai Indians"},
+    {name:"RCB",full:"Royal Challengers Bengaluru"},
+    {name:"KKR",full:"Kolkata Knight Riders"},
+    {name:"SRH",full:"Sunrisers Hyderabad"},
+    {name:"RR",full:"Rajasthan Royals"},
+    {name:"DC",full:"Delhi Capitals"},
+    {name:"PBKS",full:"Punjab Kings"},
+    {name:"GT",full:"Gujarat Titans"},
+    {name:"LSG",full:"Lucknow Super Giants"}
 ];
 
-/*
-Player format:
-[name, country, role, base price, rating, IPL team, legend]
-*/
 
-const DATA = [
+/* ========== PLAYER DATABASE ========== */
+/* Name | Country | Role | Base Price | Rating | Team */
 
-/* ================= INDIA ================= */
+const PLAYER_DATA = [
+"Virat Kohli|India|Batter|2|98|RCB",
+"Rohit Sharma|India|Batter|2|97|MI",
+"MS Dhoni|India|Wicketkeeper|1.5|94|CSK",
+"Jasprit Bumrah|India|Bowler|2|99|MI",
+"Hardik Pandya|India|All-Rounder|2|94|MI",
+"Ravindra Jadeja|India|All-Rounder|2|96|CSK",
+"KL Rahul|India|Wicketkeeper|2|93|DC",
+"Rishabh Pant|India|Wicketkeeper|2|95|LSG",
+"Shubman Gill|India|Batter|2|96|GT",
+"Shreyas Iyer|India|Batter|2|94|PBKS",
+"Suryakumar Yadav|India|Batter|2|97|MI",
+"Yashasvi Jaiswal|India|Batter|1.5|94|RR",
+"Ruturaj Gaikwad|India|Batter|1.5|93|CSK",
+"Sanju Samson|India|Wicketkeeper|2|94|RR",
+"Abhishek Sharma|India|All-Rounder|1.5|94|SRH",
+"Tilak Varma|India|Batter|1|91|MI",
+"Rinku Singh|India|Batter|1|92|KKR",
+"Axar Patel|India|All-Rounder|1.5|93|DC",
+"Washington Sundar|India|All-Rounder|1|88|GT",
+"Shivam Dube|India|All-Rounder|1.5|91|CSK",
+"Ravi Bishnoi|India|Bowler|1|89|LSG",
+"Yuzvendra Chahal|India|Bowler|1.5|92|PBKS",
+"Arshdeep Singh|India|Bowler|2|94|PBKS",
+"Mohammed Siraj|India|Bowler|1.5|91|GT",
+"Prasidh Krishna|India|Bowler|1|88|GT",
+"Kuldeep Yadav|India|Bowler|1.5|93|DC",
+"Varun Chakravarthy|India|Bowler|1.5|92|KKR",
+"Harshit Rana|India|Bowler|1|88|KKR",
+"Mayank Yadav|India|Bowler|1|90|LSG",
+"Devdutt Padikkal|India|Batter|0.75|85|RCB",
+"Prithvi Shaw|India|Batter|0.75|84|DC",
+"Ishan Kishan|India|Wicketkeeper|1.5|91|SRH",
+"Jitesh Sharma|India|Wicketkeeper|1|87|RCB",
+"Dhruv Jurel|India|Wicketkeeper|1|89|RR",
+"Rahul Tripathi|India|Batter|0.75|85|CSK",
+"Venkatesh Iyer|India|All-Rounder|1.5|90|KKR",
+"Deepak Chahar|India|Bowler|1|87|MI",
+"Shardul Thakur|India|All-Rounder|1|88|LSG",
+"Harshal Patel|India|Bowler|1.5|89|SRH",
+"T Natarajan|India|Bowler|1|88|DC",
+"Umran Malik|India|Bowler|0.75|85|KKR",
 
-["Virat Kohli","India","Batter",2,99,"RCB"],
-["Rohit Sharma","India","Batter",2,97,"MI"],
-["MS Dhoni","India","Wicketkeeper",1.5,98,"CSK",1],
-["Jasprit Bumrah","India","Bowler",2,99,"MI"],
-["Suryakumar Yadav","India","Batter",1.5,96,"MI"],
-["Hardik Pandya","India","All-rounder",2,96,"MI"],
-["Ravindra Jadeja","India","All-rounder",2,97,"CSK"],
-["Rishabh Pant","India","Wicketkeeper",2,95,"LSG"],
-["Shubman Gill","India","Batter",2,95,"GT"],
-["Yashasvi Jaiswal","India","Batter",1.5,94,"RR"],
-["Sanju Samson","India","Wicketkeeper",1.5,94,"RR"],
-["Ruturaj Gaikwad","India","Batter",1.5,93,"CSK"],
-["Shreyas Iyer","India","Batter",1.5,94,"PBKS"],
-["KL Rahul","India","Wicketkeeper",1.5,93,"DC"],
-["Rinku Singh","India","Batter",1,92,"KKR"],
-["Tilak Varma","India","Batter",1,92,"MI"],
-["Abhishek Sharma","India","All-rounder",1.5,94,"SRH"],
-["Axar Patel","India","All-rounder",1.5,93,"DC"],
-["Kuldeep Yadav","India","Bowler",1.5,93,"DC"],
-["Mohammed Siraj","India","Bowler",1.5,92,"GT"],
-["Arshdeep Singh","India","Bowler",1.5,93,"PBKS"],
-["Shivam Dube","India","All-rounder",1,91,"CSK"],
-["Ishan Kishan","India","Wicketkeeper",1.5,92,"SRH"],
-["Yuzvendra Chahal","India","Bowler",1.5,92,"PBKS"],
-["Bhuvneshwar Kumar","India","Bowler",1,91,"RCB"],
-["Nitish Kumar Reddy","India","All-rounder",1,90,"SRH"],
-["Ravi Bishnoi","India","Bowler",1,90,"LSG"],
-["Harshit Rana","India","Bowler",1,89,"KKR"],
-["Varun Chakravarthy","India","Bowler",1.5,92,"KKR"],
-["Washington Sundar","India","All-rounder",1,90,"GT"],
-["Deepak Chahar","India","Bowler",1,89,"MI"],
-["Prithvi Shaw","India","Batter",0.5,86,"DC"],
-["Devdutt Padikkal","India","Batter",0.5,87,"RCB"],
-["Jitesh Sharma","India","Wicketkeeper",1,89,"RCB"],
-["Rajat Patidar","India","Batter",1.5,92,"RCB"],
-["Sai Sudharsan","India","Batter",1.5,93,"GT"],
-["Dhruv Jurel","India","Wicketkeeper",1,90,"RR"],
-["Mayank Yadav","India","Bowler",1,90,"LSG"],
-["T Natarajan","India","Bowler",1,89,"DC"],
-["Ravichandran Ashwin","India","All-rounder",1,94,"CSK",1],
-["Shikhar Dhawan","India","Batter",1,94,"PBKS",1],
-["Suresh Raina","India","Batter",1.5,96,"CSK",1],
-["Yuvraj Singh","India","All-rounder",1.5,98,"MI",1],
-["Harbhajan Singh","India","Bowler",1,94,"MI",1],
-["Virender Sehwag","India","Batter",1.5,97,"DC",1],
-["Gautam Gambhir","India","Batter",1,94,"KKR",1],
-["Zaheer Khan","India","Bowler",1,95,"MI",1],
-["Irfan Pathan","India","All-rounder",0.5,92,"RR",1],
-["Yusuf Pathan","India","All-rounder",1,93,"KKR",1],
-["Robin Uthappa","India","Wicketkeeper",0.5,92,"KKR",1],
-["Ambati Rayudu","India","Batter",0.5,91,"CSK",1],
-["Dinesh Karthik","India","Wicketkeeper",0.5,93,"RCB",1],
-["Manish Pandey","India","Batter",0.5,89,"KKR"],
-["Ajinkya Rahane","India","Batter",0.5,90,"CSK"],
-["Bhuvneshwar Kumar","India","Bowler",1,91,"RCB"],
-["Umesh Yadav","India","Bowler",0.5,88,"KKR"],
-["Ishant Sharma","India","Bowler",0.5,88,"DC"],
-["Mohit Sharma","India","Bowler",0.5,89,"GT"],
-["Amit Mishra","India","Bowler",0.5,90,"DC",1],
-["Piyush Chawla","India","Bowler",0.5,90,"MI"],
-["Pragyan Ojha","India","Bowler",0.5,89,"MI",1],
-["Murali Vijay","India","Batter",0.5,89,"CSK",1],
-["Parthiv Patel","India","Wicketkeeper",0.5,88,"MI",1],
-["Ravindra Jadeja","India","All-rounder",1,97,"CSK"],
-["Shreyas Gopal","India","Bowler",0.5,85,"RR"],
-["Krunal Pandya","India","All-rounder",1,89,"RCB"],
-["Rahul Tripathi","India","Batter",0.5,88,"CSK"],
-["Venkatesh Iyer","India","All-rounder",1,89,"KKR"],
-["Rahul Tewatia","India","All-rounder",0.5,89,"GT"],
-["Harshal Patel","India","Bowler",1,89,"SRH"],
-["Avesh Khan","India","Bowler",1,89,"LSG"],
-["Mukesh Kumar","India","Bowler",0.5,87,"DC"],
+"Jos Buttler|England|Wicketkeeper|2|97|GT",
+"Phil Salt|England|Wicketkeeper|1.5|93|RCB",
+"Harry Brook|England|Batter|1.5|91|DC",
+"Joe Root|England|Batter|1|90|RR",
+"Ben Stokes|England|All-Rounder|2|94|CSK",
+"Sam Curran|England|All-Rounder|2|93|PBKS",
+"Liam Livingstone|England|All-Rounder|1.5|92|RCB",
+"Will Jacks|England|All-Rounder|1.5|92|MI",
+"Jofra Archer|England|Bowler|2|94|RR",
+"Mark Wood|England|Bowler|1.5|91|LSG",
+"Reece Topley|England|Bowler|1|87|RCB",
+"Adil Rashid|England|Bowler|1|89|SRH",
+"Jonny Bairstow|England|Wicketkeeper|1.5|91|PBKS",
+"Jason Roy|England|Batter|1|89|KKR",
+"Alex Hales|England|Batter|1|88|SRH",
 
-/* ================= AUSTRALIA ================= */
+"David Warner|Australia|Batter|2|96|DC",
+"Travis Head|Australia|Batter|2|97|SRH",
+"Steve Smith|Australia|Batter|1.5|93|RR",
+"Glenn Maxwell|Australia|All-Rounder|2|94|RCB",
+"Mitchell Marsh|Australia|All-Rounder|1.5|92|LSG",
+"Marcus Stoinis|Australia|All-Rounder|1.5|92|PBKS",
+"Pat Cummins|Australia|Bowler|2|96|SRH",
+"Mitchell Starc|Australia|Bowler|2|95|DC",
+"Josh Hazlewood|Australia|Bowler|2|95|RCB",
+"Adam Zampa|Australia|Bowler|1|90|RR",
+"Tim David|Australia|All-Rounder|1.5|91|MI",
+"Matthew Wade|Australia|Wicketkeeper|1|87|GT",
+"Matthew Short|Australia|All-Rounder|1|88|PBKS",
+"Jake Fraser-McGurk|Australia|Batter|1|90|DC",
+"Cameron Green|Australia|All-Rounder|2|94|MI",
 
-["Travis Head","Australia","Batter",2,97,"SRH"],
-["Pat Cummins","Australia","Bowler",2,97,"SRH"],
-["Mitchell Starc","Australia","Bowler",2,95,"DC"],
-["Glenn Maxwell","Australia","All-rounder",1.5,94,"PBKS"],
-["David Warner","Australia","Batter",1.5,95,"DC",1],
-["Steve Smith","Australia","Batter",1,93,"RR"],
-["Cameron Green","Australia","All-rounder",2,94,"RCB"],
-["Marcus Stoinis","Australia","All-rounder",1.5,93,"PBKS"],
-["Tim David","Australia","Batter",1,91,"MI"],
-["Josh Hazlewood","Australia","Bowler",1.5,94,"RCB"],
-["Mitchell Marsh","Australia","All-rounder",1.5,92,"LSG"],
-["Matthew Wade","Australia","Wicketkeeper",0.5,87,"GT"],
-["Adam Zampa","Australia","Bowler",1,90,"RR"],
-["Aaron Finch","Australia","Batter",1,92,"RCB",1],
-["Shane Watson","Australia","All-rounder",1.5,95,"CSK",1],
-["Brett Lee","Australia","Bowler",1,94,"KKR",1],
-["Ricky Ponting","Australia","Batter",1.5,96,"MI",1],
-["Matthew Hayden","Australia","Batter",1.5,95,"CSK",1],
-["Michael Hussey","Australia","Batter",1,93,"CSK",1],
-["Andrew Symonds","Australia","All-rounder",1.5,94,"DC",1],
-["Brad Hodge","Australia","Batter",0.5,89,"RR",1],
-["Jason Behrendorff","Australia","Bowler",0.5,87,"MI"],
-["Nathan Ellis","Australia","Bowler",0.5,88,"PBKS"],
-["Daniel Sams","Australia","All-rounder",0.5,87,"MI"],
-["Ben Cutting","Australia","All-rounder",0.5,89,"SRH",1],
-["James Faulkner","Australia","All-rounder",0.5,91,"RR",1],
-["Shaun Marsh","Australia","Batter",1,92,"PBKS",1],
-["George Bailey","Australia","Batter",0.5,88,"PBKS",1],
-["Brad Haddin","Australia","Wicketkeeper",0.5,89,"KKR",1],
-["Shane Warne","Australia","Bowler",1.5,98,"RR",1],
+"Kane Williamson|New Zealand|Batter|1.5|93|GT",
+"Devon Conway|New Zealand|Wicketkeeper|1.5|92|CSK",
+"Rachin Ravindra|New Zealand|All-Rounder|1.5|93|CSK",
+"Glenn Phillips|New Zealand|All-Rounder|1.5|91|SRH",
+"Mitchell Santner|New Zealand|All-Rounder|1|90|CSK",
+"Trent Boult|New Zealand|Bowler|2|94|MI",
+"Lockie Ferguson|New Zealand|Bowler|1.5|91|PBKS",
+"Tim Southee|New Zealand|Bowler|1|89|KKR",
+"Finn Allen|New Zealand|Batter|1|89|RCB",
+"Mark Chapman|New Zealand|Batter|0.75|87|GT",
 
-/* ================= ENGLAND ================= */
+"Rashid Khan|Afghanistan|Bowler|2|98|GT",
+"Rahmanullah Gurbaz|Afghanistan|Wicketkeeper|1|90|KKR",
+"Azmatullah Omarzai|Afghanistan|All-Rounder|1|89|GT",
+"Mohammad Nabi|Afghanistan|All-Rounder|1|88|SRH",
+"Fazalhaq Farooqi|Afghanistan|Bowler|1|90|SRH",
+"Mujeeb Ur Rahman|Afghanistan|Bowler|1|89|KKR",
+"Allah Ghazanfar|Afghanistan|Bowler|0.75|86|MI",
 
-["Jos Buttler","England","Wicketkeeper",2,97,"GT"],
-["Ben Stokes","England","All-rounder",2,95,"CSK",1],
-["Jofra Archer","England","Bowler",1.5,94,"MI"],
-["Phil Salt","England","Wicketkeeper",1.5,94,"RCB"],
-["Harry Brook","England","Batter",1.5,92,"DC"],
-["Sam Curran","England","All-rounder",1.5,93,"PBKS"],
-["Liam Livingstone","England","All-rounder",1.5,92,"RCB"],
-["Moeen Ali","England","All-rounder",1,91,"CSK"],
-["Jonny Bairstow","England","Wicketkeeper",1,92,"PBKS"],
-["Joe Root","England","Batter",1,92,"RR"],
-["Jason Roy","England","Batter",1,91,"KKR"],
-["Alex Hales","England","Batter",1,91,"KKR"],
-["Eoin Morgan","England","Batter",1.5,94,"KKR",1],
-["Kevin Pietersen","England","Batter",1.5,95,"DC",1],
-["Andrew Flintoff","England","All-rounder",1,93,"CSK",1],
-["Paul Collingwood","England","All-rounder",0.5,90,"DC",1],
-["Adil Rashid","England","Bowler",1,90,""],
-["Reece Topley","England","Bowler",0.5,87,"RCB"],
-["Chris Woakes","England","All-rounder",1,91,"PBKS"],
-["Dawid Malan","England","Batter",0.5,88,"PBKS"],
-["Mark Wood","England","Bowler",1,92,"LSG"],
-["Stuart Broad","England","Bowler",0.5,92,"RR",1],
-["James Anderson","England","Bowler",0.5,93,""],
-["Graeme Swann","England","Bowler",0.5,91,"RR",1],
-["Owais Shah","England","Batter",0.5,88,"RR",1],
+"Quinton de Kock|South Africa|Wicketkeeper|1.5|94|KKR",
+"David Miller|South Africa|Batter|1.5|93|GT",
+"Faf du Plessis|South Africa|Batter|1.5|92|RCB",
+"AB de Villiers|South Africa|Batter|2|99|RCB",
+"Chris Morris|South Africa|All-Rounder|1.5|91|RR",
+"Kagiso Rabada|South Africa|Bowler|2|95|PBKS",
+"Anrich Nortje|South Africa|Bowler|1.5|92|DC",
+"Marco Jansen|South Africa|All-Rounder|1.5|92|SRH",
+"Aiden Markram|South Africa|All-Rounder|1.5|91|SRH",
+"Tristan Stubbs|South Africa|Batter|1.5|92|DC",
+"Gerald Coetzee|South Africa|Bowler|1|89|MI",
+"Rassie van der Dussen|South Africa|Batter|1|90|RR",
 
-/* ================= NEW ZEALAND ================= */
+"Shakib Al Hasan|Bangladesh|All-Rounder|1.5|93|KKR",
+"Mustafizur Rahman|Bangladesh|Bowler|1|90|CSK",
+"Litton Das|Bangladesh|Wicketkeeper|1|88|KKR",
+"Taskin Ahmed|Bangladesh|Bowler|1|89|GT",
 
-["Kane Williamson","New Zealand","Batter",1.5,94,"GT",1],
-["Trent Boult","New Zealand","Bowler",1.5,95,"MI"],
-["Glenn Phillips","New Zealand","All-rounder",1,92,"GT"],
-["Devon Conway","New Zealand","Wicketkeeper",1.5,93,"CSK"],
-["Rachin Ravindra","New Zealand","All-rounder",1.5,93,"CSK"],
-["Lockie Ferguson","New Zealand","Bowler",1,91,"KKR"],
-["Mitchell Santner","New Zealand","All-rounder",1,91,"CSK"],
-["Tim Southee","New Zealand","Bowler",0.5,90,"KKR"],
-["Brendon McCullum","New Zealand","Batter",1.5,96,"KKR",1],
-["Daniel Vettori","New Zealand","All-rounder",1,92,"RCB",1],
-["Ross Taylor","New Zealand","Batter",1,94,"RR",1],
-["Jacob Oram","New Zealand","All-rounder",0.5,90,"CSK",1],
-["Martin Guptill","New Zealand","Batter",0.5,91,"MI",1],
-["Jesse Ryder","New Zealand","All-rounder",0.5,90,"PWI",1],
-["Nathan McCullum","New Zealand","All-rounder",0.5,87,"PWI",1],
+"Dasun Shanaka|Sri Lanka|All-Rounder|1|89|GT",
+"Wanindu Hasaranga|Sri Lanka|All-Rounder|1.5|93|RCB",
+"Maheesh Theekshana|Sri Lanka|Bowler|1|90|CSK",
+"Matheesha Pathirana|Sri Lanka|Bowler|1.5|93|CSK",
+"Kusal Mendis|Sri Lanka|Wicketkeeper|1|89|GT",
+"Angelo Mathews|Sri Lanka|All-Rounder|1|90|DC",
 
-/* ================= SOUTH AFRICA ================= */
+"Nicholas Pooran|West Indies|Wicketkeeper|2|96|LSG",
+"Andre Russell|West Indies|All-Rounder|2|97|KKR",
+"Sunil Narine|West Indies|All-Rounder|2|97|KKR",
+"Shimron Hetmyer|West Indies|Batter|1.5|92|RR",
+"Rovman Powell|West Indies|Batter|1.5|91|RR",
+"Jason Holder|West Indies|All-Rounder|1.5|92|GT",
+"Romario Shepherd|West Indies|All-Rounder|1|89|RCB",
+"Alzarri Joseph|West Indies|Bowler|1.5|91|GT",
+"Shamar Joseph|West Indies|Bowler|1|89|LSG",
+"Chris Gayle|West Indies|Batter|2|98|RCB",
+"Kieron Pollard|West Indies|All-Rounder|2|96|MI",
+"Dwayne Bravo|West Indies|All-Rounder|1.5|95|CSK",
+"Brian Lara|West Indies|Batter|1.5|97|SRH",
 
-["Heinrich Klaasen","South Africa","Wicketkeeper",2,98,"SRH"],
-["Quinton de Kock","South Africa","Wicketkeeper",1.5,94,"MI"],
-["Kagiso Rabada","South Africa","Bowler",2,95,"PBKS"],
-["Aiden Markram","South Africa","All-rounder",1,92,"LSG"],
-["David Miller","South Africa","Batter",1.5,93,"GT"],
-["Faf du Plessis","South Africa","Batter",1.5,94,"RCB",1],
-["AB de Villiers","South Africa","Batter",2,99,"RCB",1],
-["Dale Steyn","South Africa","Bowler",1.5,97,"RCB",1],
-["Imran Tahir","South Africa","Bowler",1,94,"CSK",1],
-["Lungi Ngidi","South Africa","Bowler",1,90,"DC"],
-["Anrich Nortje","South Africa","Bowler",1.5,92,"DC"],
-["Marco Jansen","South Africa","All-rounder",1.5,93,"SRH"],
-["Gerald Coetzee","South Africa","Bowler",1,90,"MI"],
-["Rassie van der Dussen","South Africa","Batter",0.5,89,"RR"],
-["Dewald Brevis","South Africa","Batter",1,91,"MI"],
-["Chris Morris","South Africa","All-rounder",1,93,"RR",1],
-["Morne Morkel","South Africa","Bowler",0.5,91,"KKR",1],
-["Jacques Kallis","South Africa","All-rounder",1.5,98,"KKR",1],
-["Graeme Smith","South Africa","Batter",1,94,"RR",1],
-["Herschelle Gibbs","South Africa","Batter",1,95,"DC",1],
-["Jonty Rhodes","South Africa","Batter",0.5,93,"MI",1],
-["Lance Klusener","South Africa","All-rounder",0.5,91,"DC",1],
+/* LEGENDS */
 
-/* ================= WEST INDIES ================= */
+"Sachin Tendulkar|India|Batter|2|99|MI",
+"Virender Sehwag|India|Batter|1.5|96|DC",
+"Yuvraj Singh|India|All-Rounder|2|97|PBKS",
+"Sourav Ganguly|India|Batter|1.5|95|KKR",
+"Rahul Dravid|India|Batter|1.5|95|RR",
+"Anil Kumble|India|Bowler|1.5|96|RCB",
+"Harbhajan Singh|India|Bowler|1.5|94|MI",
+"Zaheer Khan|India|Bowler|1.5|95|DC",
+"VVS Laxman|India|Batter|1|93|SRH",
+"Gautam Gambhir|India|Batter|1.5|95|KKR",
+"Robin Uthappa|India|Wicketkeeper|1|91|KKR",
+"Irfan Pathan|India|All-Rounder|1.5|93|PBKS",
+"Yusuf Pathan|India|All-Rounder|1.5|94|KKR",
+"Munaf Patel|India|Bowler|1|89|RR",
+"RP Singh|India|Bowler|1|90|DC",
 
-["Nicholas Pooran","West Indies","Wicketkeeper",2,97,"LSG"],
-["Andre Russell","West Indies","All-rounder",2,98,"KKR"],
-["Sunil Narine","West Indies","All-rounder",1.5,97,"KKR"],
-["Shimron Hetmyer","West Indies","Batter",1,92,"RR"],
-["Jason Holder","West Indies","All-rounder",1,91,"RR"],
-["Rovman Powell","West Indies","Batter",1,91,"RR"],
-["Romario Shepherd","West Indies","All-rounder",1,90,"RCB"],
-["Kyle Mayers","West Indies","All-rounder",1,90,"LSG"],
-["Evin Lewis","West Indies","Batter",0.5,89,"LSG"],
-["Chris Gayle","West Indies","Batter",1.5,99,"RCB",1],
-["Dwayne Bravo","West Indies","All-rounder",1,96,"CSK",1],
-["Kieron Pollard","West Indies","All-rounder",1.5,97,"MI",1],
-["Dwayne Smith","West Indies","All-rounder",0.5,91,"CSK",1],
-["Lendl Simmons","West Indies","Batter",0.5,90,"MI",1],
-["Darren Sammy","West Indies","All-rounder",0.5,91,"SRH",1],
-["Marlon Samuels","West Indies","Batter",0.5,90,"DC",1],
-["Shivnarine Chanderpaul","West Indies","Batter",0.5,89,"RCB",1],
-["Curtly Ambrose","West Indies","Bowler",0.5,94,""],
-["Courtney Walsh","West Indies","Bowler",0.5,93,""],
-["Brian Lara","West Indies","Batter",1.5,99,""],
-["Viv Richards","West Indies","Batter",1.5,99,""],
+"Ricky Ponting|Australia|Batter|1.5|97|MI",
+"Matthew Hayden|Australia|Batter|1.5|96|CSK",
+"Adam Gilchrist|Australia|Wicketkeeper|2|97|DC",
+"Shane Watson|Australia|All-Rounder|2|97|CSK",
+"Andrew Symonds|Australia|All-Rounder|1.5|95|DC",
+"Michael Hussey|Australia|Batter|1.5|94|CSK",
+"Brett Lee|Australia|Bowler|1.5|95|PBKS",
+"Shane Warne|Australia|Bowler|2|99|RR",
+"Glenn McGrath|Australia|Bowler|1.5|96|DC",
 
-/* ================= SRI LANKA ================= */
+"Brendon McCullum|New Zealand|Wicketkeeper|1.5|96|KKR",
+"Daniel Vettori|New Zealand|All-Rounder|1|93|RCB",
+"Ross Taylor|New Zealand|Batter|1.5|94|RCB",
+"Jacob Oram|New Zealand|All-Rounder|1|91|CSK",
 
-["Wanindu Hasaranga","Sri Lanka","All-rounder",1.5,94,"RCB"],
-["Maheesh Theekshana","Sri Lanka","Bowler",1,91,"CSK"],
-["Matheesha Pathirana","Sri Lanka","Bowler",1.5,94,"CSK"],
-["Kusal Mendis","Sri Lanka","Wicketkeeper",1,90,""],
-["Dasun Shanaka","Sri Lanka","All-rounder",1,90,"GT"],
-["Angelo Mathews","Sri Lanka","All-rounder",0.5,92,""],
-["Lasith Malinga","Sri Lanka","Bowler",1.5,98,"MI",1],
-["Kumar Sangakkara","Sri Lanka","Wicketkeeper",1.5,98,"RR",1],
-["Mahela Jayawardene","Sri Lanka","Batter",1.5,98,"MI",1],
-["Tillakaratne Dilshan","Sri Lanka","All-rounder",0.5,94,"DC",1],
-["Muttiah Muralitharan","Sri Lanka","Bowler",1,97,"RCB",1],
-["Thisara Perera","Sri Lanka","All-rounder",0.5,91,"MI",1],
+"Lasith Malinga|Sri Lanka|Bowler|2|98|MI",
+"Kumar Sangakkara|Sri Lanka|Wicketkeeper|1.5|97|SRH",
+"Mahela Jayawardene|Sri Lanka|Batter|1.5|96|MI",
+"Sanath Jayasuriya|Sri Lanka|All-Rounder|1.5|96|MI",
+"Muttiah Muralitharan|Sri Lanka|Bowler|1.5|98|CSK",
 
-/* ================= BANGLADESH ================= */
+"Imran Tahir|South Africa|Bowler|1.5|95|CSK",
+"Jacques Kallis|South Africa|All-Rounder|2|98|KKR",
+"Graeme Smith|South Africa|Batter|1.5|94|RR",
+"Jonty Rhodes|South Africa|Batter|1|93|MI",
 
-["Shakib Al Hasan","Bangladesh","All-rounder",1.5,96,"KKR"],
-["Mustafizur Rahman","Bangladesh","Bowler",1,92,"CSK"],
-["Litton Das","Bangladesh","Wicketkeeper",0.5,88,""],
-["Tamim Iqbal","Bangladesh","Batter",0.5,91,""],
-["Mashrafe Mortaza","Bangladesh","Bowler",0.5,90,"KKR",1],
-["Mushfiqur Rahim","Bangladesh","Wicketkeeper",0.5,90,""],
-
-/* ================= AFGHANISTAN ================= */
-
-["Rashid Khan","Afghanistan","Bowler",2,99,"GT"],
-["Rahmanullah Gurbaz","Afghanistan","Wicketkeeper",1,91,"KKR"],
-["Mohammad Nabi","Afghanistan","All-rounder",0.5,92,"SRH",1],
-["Mujeeb Ur Rahman","Afghanistan","Bowler",1,91,"KKR"],
-["Noor Ahmad","Afghanistan","Bowler",1,91,"GT"],
-["Azmatullah Omarzai","Afghanistan","All-rounder",1,90,"GT"],
-["Gulbadin Naib","Afghanistan","All-rounder",0.5,88,""],
-["Mohammad Shahzad","Afghanistan","Wicketkeeper",0.5,89,"SRH",1],
-
-/* ================= OTHER INTERNATIONAL ================= */
-
-["Babar Azam","Pakistan","Batter",2,97,""],
-["Shaheen Afridi","Pakistan","Bowler",2,96,""],
-["Shoaib Akhtar","Pakistan","Bowler",1,98,"",1],
-["Shahid Afridi","Pakistan","All-rounder",1,96,"",1],
-["AB de Villiers","South Africa","Batter",2,99,"RCB",1],
-["Chris Gayle","West Indies","Batter",1.5,99,"RCB",1],
-["Rashid Khan","Afghanistan","Bowler",2,99,"GT"],
-["Shane Bond","New Zealand","Bowler",0.5,94,"KKR",1],
-["Daniel Vettori","New Zealand","All-rounder",0.5,92,"RCB",1],
-["Shoaib Malik","Pakistan","All-rounder",0.5,91,""],
-["Mohammad Hafeez","Pakistan","All-rounder",0.5,91,""],
-["Inzamam-ul-Haq","Pakistan","Batter",1,96,""],
-["Wasim Akram","Pakistan","Bowler",1.5,99,"KKR",1],
-["Waqar Younis","Pakistan","Bowler",1,97,""],
-["Younis Khan","Pakistan","Batter",1,94,""]
+"Shahid Afridi|Pakistan|All-Rounder|1.5|96|DC",
+"Shoaib Akhtar|Pakistan|Bowler|1.5|96|KKR",
+"Wasim Akram|Pakistan|Bowler|2|99|KKR",
+"Waqar Younis|Pakistan|Bowler|1.5|97|RCB",
+"Inzamam-ul-Haq|Pakistan|Batter|1.5|95|KKR"
 ];
 
-/* ==========================================
-   PREPARE PLAYER DATABASE
-========================================== */
 
-const PLAYERS = DATA.map((p,index) => ({
-  id:index+1,
-  name:p[0],
-  country:p[1],
-  role:p[2],
-  base:p[3],
-  rating:p[4],
-  franchise:p[5] || "",
-  former:!!p[6],
-  sold:false
-}));
+/* ========== PREPARE PLAYER LIST ========== */
 
-/* ==========================================
-   AUCTION CONFIGURATION
-========================================== */
+const PLAYERS = [];
+const seenPlayers = new Set();
 
-const CONFIG = {
-  purse:100,
-  teamSize:8,
-  timer:15,
-  minBid:0.5
-};
+PLAYER_DATA.forEach((line, index) => {
+    const parts = line.split("|").map(x => x.trim());
 
-let state = {
-  mode:"mega",
-  selectedTeam:null,
-  rivalTeam:null,
-  pool:[],
-  index:0,
-  lot:0,
-  current:null,
-  purseYou:100,
-  purseAI:100,
-  spentYou:0,
-  spentAI:0,
-  you:[],
-  ai:[],
-  bid:0,
-  leader:null,
-  time:15,
-  running:false,
-  voice:true,
-  timerID:null,
-  aiID:null,
-  nextID:null,
-  log:[]
-};
+    if (parts.length !== 6) return;
 
-console.log("1LION Player Database Loaded:",PLAYERS.length);
+    const [name, country, role, base, rating, franchise] = parts;
+    const key = name.toLowerCase();
 
-</script>
+    if (seenPlayers.has(key)) return;
 
-<script>
-/* ===== PART 3A: EXTRA PLAYERS + AUCTION ENGINE START ===== */
+    seenPlayers.add(key);
 
-const EXTRA_DATA = [
-["Shikhar Dhawan","India","Batter",1,88,"PBKS",false],
-["Gautam Gambhir","India","Batter",1,91,"KKR",true],
-["Yuvraj Singh","India","All-rounder",1,94,"MI",true],
-["Suresh Raina","India","Batter",1,91,"CSK",true],
-["Robin Uthappa","India","Batter",0.5,84,"KKR",true],
-["Irfan Pathan","India","All-rounder",0.5,83,"",true],
-["Yusuf Pathan","India","All-rounder",0.5,86,"KKR",true],
-["Harbhajan Singh","India","Bowler",0.5,85,"MI",true],
-["Zaheer Khan","India","Bowler",0.5,87,"MI",true],
-["Ashish Nehra","India","Bowler",0.5,84,"CSK",true],
-["Virender Sehwag","India","Batter",1,92,"DC",true],
-["Mohammad Kaif","India","Batter",0.5,80,"",true],
-["Ajinkya Rahane","India","Batter",0.5,82,"CSK",false],
-["Ambati Rayudu","India","Batter",0.5,85,"CSK",true],
-["Manish Pandey","India","Batter",0.5,81,"KKR",false],
-["Dinesh Karthik","India","Wicketkeeper",0.5,85,"RCB",true],
-["Parthiv Patel","India","Wicketkeeper",0.5,79,"MI",true],
-["Wriddhiman Saha","India","Wicketkeeper",0.5,80,"GT",false],
-["Ishant Sharma","India","Bowler",0.5,82,"DC",false],
-["Umesh Yadav","India","Bowler",0.5,83,"KKR",false],
-["Mohit Sharma","India","Bowler",0.5,82,"GT",false],
-["Sandeep Sharma","India","Bowler",0.5,84,"RR",false],
-["Praveen Kumar","India","Bowler",0.5,81,"",true],
-["Amit Mishra","India","Bowler",0.5,84,"DC",false],
-["Piyush Chawla","India","Bowler",0.5,83,"MI",false],
-["Ravichandran Ashwin","India","All-rounder",1,90,"RR",false],
-["Axar Patel","India","All-rounder",1,88,"DC",false],
-["Washington Sundar","India","All-rounder",0.5,83,"GT",false],
-["Deepak Hooda","India","All-rounder",0.5,81,"LSG",false],
-["Nitish Rana","India","Batter",0.5,84,"KKR",false],
-["Rahul Tripathi","India","Batter",0.5,84,"SRH",false],
-["Ruturaj Gaikwad","India","Batter",1,91,"CSK",false],
-["Devdutt Padikkal","India","Batter",0.5,84,"RR",false],
-["Prithvi Shaw","India","Batter",0.5,82,"DC",false],
-["Shubman Gill","India","Batter",2,94,"GT",false],
-["Yashasvi Jaiswal","India","Batter",2,94,"RR",false],
-["Rinku Singh","India","Batter",1,91,"KKR",false],
-["Tilak Varma","India","Batter",1,89,"MI",false],
-["Abhishek Sharma","India","All-rounder",1,91,"SRH",false],
-["Ishan Kishan","India","Wicketkeeper",1,88,"SRH",false],
-["Sanju Samson","India","Wicketkeeper",1.5,92,"RR",false],
-["Jitesh Sharma","India","Wicketkeeper",0.5,84,"PBKS",false],
-["Dhruv Jurel","India","Wicketkeeper",0.5,85,"RR",false],
-["Rajat Patidar","India","Batter",1,88,"RCB",false],
-["Shivam Dube","India","All-rounder",1,89,"CSK",false],
-["Harshal Patel","India","Bowler",1,87,"SRH",false],
-["Avesh Khan","India","Bowler",0.5,84,"LSG",false],
-["Arshdeep Singh","India","Bowler",1,90,"PBKS",false],
-["Prasidh Krishna","India","Bowler",0.5,84,"GT",false],
-["Mukesh Kumar","India","Bowler",0.5,82,"DC",false],
-["T Natarajan","India","Bowler",0.5,85,"SRH",false],
-["Khaleel Ahmed","India","Bowler",0.5,82,"CSK",false],
-["Mayank Yadav","India","Bowler",1,89,"LSG",false],
-["Kuldeep Yadav","India","Bowler",1,91,"DC",false],
-["Yuzvendra Chahal","India","Bowler",1,91,"PBKS",false],
-["Ravi Bishnoi","India","Bowler",0.5,86,"LSG",false],
-["Krunal Pandya","India","All-rounder",0.5,85,"RCB",false],
-["Shardul Thakur","India","All-rounder",0.5,84,"LSG",false],
-["Venkatesh Iyer","India","All-rounder",1,87,"KKR",false],
-["Riyan Parag","India","All-rounder",1,88,"RR",false],
-["Sai Sudharsan","India","Batter",1,90,"GT",false],
-["Tristan Stubbs","South Africa","Batter",1,90,"DC",false],
-["Heinrich Klaasen","South Africa","Wicketkeeper",2,94,"SRH",false],
-["David Miller","South Africa","Batter",1,89,"GT",false],
-["Quinton de Kock","South Africa","Wicketkeeper",1,88,"MI",false],
-["Faf du Plessis","South Africa","Batter",1,89,"RCB",false],
-["Aiden Markram","South Africa","Batter",1,87,"SRH",false],
-["Rassie van der Dussen","South Africa","Batter",0.5,84,"",false],
-["Dewald Brevis","South Africa","Batter",1,88,"MI",false],
-["Marco Jansen","South Africa","All-rounder",1,88,"PBKS",false],
-["Kagiso Rabada","South Africa","Bowler",1.5,92,"PBKS",false],
-["Anrich Nortje","South Africa","Bowler",1,88,"DC",false],
-["Lungi Ngidi","South Africa","Bowler",0.5,84,"DC",false],
-["Jacques Kallis","South Africa","All-rounder",1,96,"KKR",true],
-["Graeme Smith","South Africa","Batter",0.5,88,"",true],
-["Brendon McCullum","New Zealand","Batter",1,94,"KKR",true],
-["Kane Williamson","New Zealand","Batter",1,91,"SRH",false],
-["Ross Taylor","New Zealand","Batter",0.5,88,"",true],
-["Martin Guptill","New Zealand","Batter",0.5,86,"",false],
-["Devon Conway","New Zealand","Wicketkeeper",1,89,"CSK",false],
-["Glenn Phillips","New Zealand","Batter",1,89,"SRH",false],
-["Daryl Mitchell","New Zealand","All-rounder",1,89,"CSK",false],
-["Jimmy Neesham","New Zealand","All-rounder",0.5,85,"RR",false],
-["Mitchell Santner","New Zealand","All-rounder",1,87,"CSK",false],
-["Kyle Jamieson","New Zealand","Bowler",0.5,84,"CSK",false],
-["Trent Boult","New Zealand","Bowler",1,92,"RR",false],
-["Tim Southee","New Zealand","Bowler",0.5,85,"KKR",false],
-["Lockie Ferguson","New Zealand","Bowler",0.5,86,"PBKS",false],
-["Daniel Vettori","New Zealand","All-rounder",0.5,90,"",true],
-["Stephen Fleming","New Zealand","Batter",0.5,89,"CSK",true],
-["Jos Buttler","England","Wicketkeeper",2,95,"RR",false],
-["Jonny Bairstow","England","Wicketkeeper",1,89,"PBKS",false],
-["Harry Brook","England","Batter",1,88,"DC",false],
-["Liam Livingstone","England","All-rounder",1.5,91,"RCB",false],
-["Ben Stokes","England","All-rounder",1.5,93,"CSK",false],
-["Sam Curran","England","All-rounder",1.5,91,"PBKS",false],
-["Moeen Ali","England","All-rounder",1,88,"CSK",false],
-["Chris Woakes","England","All-rounder",0.5,85,"",false],
-["Jofra Archer","England","Bowler",1.5,92,"RR",false],
-["Mark Wood","England","Bowler",1,89,"LSG",false],
-["Adil Rashid","England","Bowler",0.5,86,"",false],
-["Dawid Malan","England","Batter",0.5,85,"",false],
-["Eoin Morgan","England","Batter",0.5,91,"KKR",true],
-["Kevin Pietersen","England","Batter",0.5,92,"DC",true],
-["Andrew Flintoff","England","All-rounder",0.5,91,"CSK",true],
-["Rashid Khan","Afghanistan","Bowler",2,96,"GT",false],
-["Mohammad Nabi","Afghanistan","All-rounder",0.5,87,"SRH",false],
-["Mujeeb Ur Rahman","Afghanistan","Bowler",0.5,86,"KKR",false],
-["Rahmanullah Gurbaz","Afghanistan","Wicketkeeper",1,88,"KKR",false],
-["Noor Ahmad","Afghanistan","Bowler",1,89,"CSK",false],
-["Azmatullah Omarzai","Afghanistan","All-rounder",0.5,86,"GT",false],
-["Naveen-ul-Haq","Afghanistan","Bowler",0.5,86,"LSG",false],
-["Shakib Al Hasan","Bangladesh","All-rounder",1,90,"KKR",false],
-["Mustafizur Rahman","Bangladesh","Bowler",0.5,87,"CSK",false],
-["Tamim Iqbal","Bangladesh","Batter",0.5,87,"",true],
-["Mushfiqur Rahim","Bangladesh","Wicketkeeper",0.5,85,"",false],
-["Mahmudullah","Bangladesh","All-rounder",0.5,84,"",false],
-["Wanindu Hasaranga","Sri Lanka","All-rounder",1.5,92,"RCB",false],
-["Maheesh Theekshana","Sri Lanka","Bowler",0.5,85,"CSK",false],
-["Matheesha Pathirana","Sri Lanka","Bowler",1.5,92,"CSK",false],
-["Kusal Mendis","Sri Lanka","Wicketkeeper",0.5,85,"",false],
-["Angelo Mathews","Sri Lanka","All-rounder",0.5,86,"",false],
-["Lasith Malinga","Sri Lanka","Bowler",0.5,94,"MI",true],
-["Kumar Sangakkara","Sri Lanka","Wicketkeeper",0.5,94,"RR",true],
-["Mahela Jayawardene","Sri Lanka","Batter",0.5,93,"MI",true],
-["Sanath Jayasuriya","Sri Lanka","All-rounder",0.5,94,"MI",true],
-["Muttiah Muralitharan","Sri Lanka","Bowler",0.5,96,"CSK",true],
-["Chris Gayle","West Indies","Batter",1,97,"RCB",true],
-["Kieron Pollard","West Indies","All-rounder",1,96,"MI",true],
-["Dwayne Bravo","West Indies","All-rounder",1,94,"CSK",true],
-["Andre Russell","West Indies","All-rounder",2,96,"KKR",false],
-["Sunil Narine","West Indies","All-rounder",1.5,94,"KKR",false],
-["Nicholas Pooran","West Indies","Wicketkeeper",1.5,94,"LSG",false],
-["Shimron Hetmyer","West Indies","Batter",1,88,"RR",false],
-["Evin Lewis","West Indies","Batter",0.5,86,"LSG",false],
-["Jason Holder","West Indies","All-rounder",1,88,"RR",false],
-["Rovman Powell","West Indies","Batter",0.5,86,"KKR",false],
-["Shai Hope","West Indies","Wicketkeeper",0.5,85,"DC",false],
-["Brian Lara","West Indies","Batter",0.5,96,"",true],
-["Daren Sammy","West Indies","All-rounder",0.5,85,"",true],
-["Babar Azam","Pakistan","Batter",1.5,94,"",false],
-["Mohammad Rizwan","Pakistan","Wicketkeeper",1,92,"",false],
-["Shaheen Shah Afridi","Pakistan","Bowler",1.5,93,"",false],
-["Shahid Afridi","Pakistan","All-rounder",0.5,93,"",true],
-["Wasim Akram","Pakistan","Bowler",0.5,97,"",true],
-["Waqar Younis","Pakistan","Bowler",0.5,94,"",true],
-["Shoaib Akhtar","Pakistan","Bowler",0.5,95,"",true],
-["Imran Khan","Pakistan","All-rounder",0.5,98,"",true],
-["Glenn Maxwell","Australia","All-rounder",1.5,94,"RCB",false],
-["David Warner","Australia","Batter",1.5,95,"DC",false],
-["Steve Smith","Australia","Batter",1,91,"RR",false],
-["Mitchell Marsh","Australia","All-rounder",1.5,91,"LSG",false],
-["Cameron Green","Australia","All-rounder",2,92,"RCB",false],
-["Marcus Stoinis","Australia","All-rounder",1.5,91,"PBKS",false],
-["Tim David","Australia","Batter",1,89,"RCB",false],
-["Pat Cummins","Australia","Bowler",2,95,"SRH",false],
-["Mitchell Starc","Australia","Bowler",2,94,"DC",false],
-["Josh Hazlewood","Australia","Bowler",1.5,93,"RCB",false],
-["Brett Lee","Australia","Bowler",0.5,95,"",true],
-["Shane Watson","Australia","All-rounder",1,95,"CSK",true],
-["Ricky Ponting","Australia","Batter",0.5,95,"MI",true],
-["Adam Gilchrist","Australia","Wicketkeeper",0.5,96,"DC",true],
-["Matthew Hayden","Australia","Batter",0.5,93,"CSK",true],
-["Michael Hussey","Australia","Batter",0.5,92,"CSK",true],
-["Andrew Symonds","Australia","All-rounder",0.5,93,"DC",true]
-];
-
-EXTRA_DATA.forEach((p,i)=>{
-  if(!PLAYERS.some(x=>x.name.toLowerCase()===p[0].toLowerCase())){
     PLAYERS.push({
-      id:"extra_"+i,
-      name:p[0],
-      country:p[1],
-      role:p[2],
-      base:p[3],
-      rating:p[4],
-      franchise:p[5],
-      former:p[6],
-      sold:false
+        id: index + 1,
+        name,
+        country,
+        role,
+        base: Number(base),
+        rating: Number(rating),
+        franchise,
+        sold: false
     });
-  }
 });
 
-/* BASIC HELPERS */
-const money = n => "₹"+Number(n||0).toFixed(1)+" Cr";
-const rand = (min,max) => Math.random()*(max-min)+min;
 
-const shuffle = arr => {
-  for(let i=arr.length-1;i>0;i--){
-    const j=Math.floor(Math.random()*(i+1));
-    [arr[i],arr[j]]=[arr[j],arr[i]];
-  }
-  return arr;
+/* ========== MAIN GAME STATE ========== */
+
+const state = {
+    mode: "mega",
+    team: "YOUR TEAM",
+    rival: "AI TEAM",
+    selectedTeam: null,
+
+    pool: [],
+    index: 0,
+    lot: 0,
+    current: null,
+
+    purses: {
+        you: CONFIG.purse,
+        ai: CONFIG.purse
+    },
+
+    spent: {
+        you: 0,
+        ai: 0
+    },
+
+    squads: {
+        you: [],
+        ai: []
+    },
+
+    bid: 0,
+    leader: null,
+
+    time: CONFIG.timer,
+    running: false,
+    voice: true,
+
+    timerID: null,
+    aiID: null,
+    nextID: null,
+
+    log: []
 };
 
-const cleanName = s => String(s||"").replace(/[<>]/g,"");
 
-let nextID=null;
-let aiID=null;
-let locked=false;
+/* ========== HELPER FUNCTIONS ========== */
 
-function logEvent(message){
-  state.log.unshift(message);
-  state.log=state.log.slice(0,35);
-  $("liveLog").innerHTML=state.log.map(x=>
-    `<div class="log-item">${cleanName(x)}</div>`
-  ).join("");
+function money(value) {
+    return "₹" + Number(value).toFixed(2) + " Cr";
 }
 
-function speak(message){
-  if(!state.voice || !("speechSynthesis" in window)) return;
-  window.speechSynthesis.cancel();
-  const utterance=new SpeechSynthesisUtterance(message);
-  utterance.lang="hi-IN";
-  utterance.rate=0.94;
-  utterance.pitch=1;
-  window.speechSynthesis.speak(utterance);
+function roundMoney(value) {
+    return Math.round((value + Number.EPSILON) * 100) / 100;
 }
 
-function stopClocks(){
-  if(state.timerID) clearInterval(state.timerID);
-  if(aiID) clearTimeout(aiID);
-  if(nextID) clearTimeout(nextID);
-  state.timerID=null;
-  aiID=null;
-  nextID=null;
+function randomNumber(min, max) {
+    return Math.floor(Math.random() * (max - min + 1)) + min;
 }
 
-function teamName(side){
-  if(side==="you") return state.team || "YOUR TEAM";
-  return state.opponent || "AI TEAM";
+function remaining(team) {
+    return CONFIG.teamSize - state.squads[team].length;
 }
 
-function remaining(side){
-  return CONFIG.teamSize-state.squads[side].length;
+function canAfford(team, amount) {
+    return state.purses[team] >= amount &&
+        state.squads[team].length < CONFIG.teamSize;
 }
 
-function reservedBudget(side){
-  return Math.max(0,remaining(side)-1)*CONFIG.minBid;
-}
-
-function canAfford(side,price){
-  return state.purses[side]-price>=reservedBudget(side)-0.001;
-}
-
-function updateSquad(side){
-  const list=$(side==="you"?"youList":"aiList");
-  const squad=state.squads[side];
-
-  list.innerHTML=squad.map(p=>
-    `<div class="squad-player">
-      <span>${cleanName(p.name)}</span>
-      <b>${money(p.price)}</b>
-    </div>`
-  ).join("") || `<div class="empty">No players bought yet</div>`;
-
-  $(side==="you"?"youCount":"aiCount").textContent=squad.length;
-  $(side==="you"?"youSpent":"aiSpent").textContent=money(state.spent[side]);
-}
-
-function updateUI(){
-  $("youPurse").textContent=money(state.purses.you);
-  $("aiPurse").textContent=money(state.purses.ai);
-  $("youTeam").textContent=teamName("you");
-  $("aiTeam").textContent=teamName("ai");
-
-  $("lotNo").textContent=state.lot;
-  $("lotTotal").textContent=state.pool.length;
-
-  updateSquad("you");
-  updateSquad("ai");
-
-  const p=state.current;
-
-  if(p){
-    $("initials").textContent=p.name.split(" ")
-      .map(x=>x[0]).slice(0,2).join("").toUpperCase();
-
-    $("playerName").textContent=p.name;
-    $("playerCountry").textContent=p.country;
-    $("playerRole").textContent=p.role;
-    $("basePrice").textContent=money(p.base);
-
-    $("currentBid").textContent=state.bid>0?money(state.bid):"No bids yet";
-
-    $("leaderText").textContent=state.leader?
-      teamName(state.leader)+" leading":"Waiting for opening bid";
-
-    $("leaderText").className=
-      state.leader==="you"?"you-leading":
-      state.leader==="ai"?"ai-leading":"";
-
-    $("lotLabel").textContent=p.former?"LEGEND PLAYER":"PLAYER AUCTION";
-
-    $("chips").innerHTML=
-      `<span>${p.country}</span>
-       <span>${p.role}</span>
-       <span>Rating ${p.rating}</span>`;
-  }
-
-  $("timerNumber").textContent=state.time;
-  $("timerPill").textContent=state.time+"s";
-  $("timerPill").classList.toggle("danger",state.time<=5);
-
-  const userCanBid=state.running && !locked &&
-    state.current && remaining("you")>0 &&
-    state.leader!=="you";
-
-  ["bid05","bid1","bid2","bid5"].forEach(id=>{
-    $(id).disabled=!userCanBid;
-  });
-
-  $("takeBtn").disabled=!(
-    state.running && !locked && state.leader==="you"
-  );
-
-  $("passBtn").disabled=!(state.running && !locked);
-}
-
-/* PART 3B CONTINUES BELOW */
-</script>
-
-<script>
-/* ===== PART 3B: AUCTION ENGINE FINAL ===== */
-
-function getOpeningPrice(p){
-  return Math.max(CONFIG.minBid,p.base);
-}
-
-function startGame(){
-  stopClocks();
-  locked=false;
-
-  state.running=true;
-  state.lot=0;
-  state.index=0;
-  state.current=null;
-  state.bid=0;
-  state.leader=null;
-  state.time=CONFIG.timer;
-
-  state.purses={you:CONFIG.purse,ai:CONFIG.purse};
-  state.spent={you:0,ai:0};
-  state.squads={you:[],ai:[]};
-  state.log=[];
-
-  let pool=PLAYERS.filter(p=>!p.sold);
-
-  if(state.mode==="franchise"){
-    pool=pool.filter(p=>
-      p.country!=="Pakistan" &&
-      (p.franchise===state.team ||
-       p.franchise!=="" ||
-       ["Australia","England","South Africa","New Zealand",
-        "Afghanistan","West Indies","Sri Lanka","Bangladesh"]
-        .includes(p.country))
-    );
-  }
-
-  const seen=new Set();
-
-  pool=pool.filter(p=>{
-    const key=p.name.toLowerCase();
-    if(seen.has(key)) return false;
-    seen.add(key);
-    return true;
-  });
-
-  state.pool=shuffle([...pool]);
-
-  state.opponent=state.mode==="franchise"?
-    (state.rival||"AI RIVALS"):"AI CHALLENGERS";
-
-  $("home").classList.add("hidden");
-  $("picker").classList.add("hidden");
-  $("game").classList.remove("hidden");
-  $("overlay").classList.add("hidden");
-
-  $("gameTitle").textContent=
-    state.mode==="mega"?"MEGA AUCTION":"FRANCHISE AUCTION";
-
-  $("liveLog").innerHTML="";
-
-  logEvent("Auction room is ready.");
-  logEvent(state.pool.length+" unique players in auction pool.");
-
-  speak("स्वागत है! ऑक्शन शुरू होने वाला है।");
-
-  nextLot();
-}
-
-function nextLot(){
-  stopClocks();
-
-  if(state.squads.you.length>=CONFIG.teamSize &&
-     state.squads.ai.length>=CONFIG.teamSize){
-    finishGame();
-    return;
-  }
-
-  if(state.index>=state.pool.length){
-    finishGame(true);
-    return;
-  }
-
-  state.current=state.pool[state.index++];
-  state.lot++;
-  state.bid=0;
-  state.leader=null;
-  state.time=CONFIG.timer;
-  locked=false;
-
-  logEvent("LOT "+state.lot+": "+state.current.name+" is up for auction.");
-
-  speak("अगले खिलाड़ी हैं "+state.current.name);
-
-  updateUI();
-
-  state.timerID=setInterval(()=>{
-    if(!state.running || locked) return;
-
-    state.time--;
-    updateUI();
-
-    if(state.time<=0){
-      clearInterval(state.timerID);
-      state.timerID=null;
-      closeLot();
-    }
-  },1000);
-
-  scheduleAI();
-}
-
-function currentPrice(){
-  return state.bid>0?
-    state.bid:getOpeningPrice(state.current);
-}
-
-function userBid(step){
-  if(!state.running || locked || !state.current) return;
-
-  if(remaining("you")<=0){
-    logEvent("Your squad is already full.");
-    return;
-  }
-
-  if(state.leader==="you") return;
-
-  const price=Number((currentPrice()+step).toFixed(1));
-
-  if(!canAfford("you",price)){
-    logEvent("Not enough purse for this bid and remaining squad slots.");
-    return;
-  }
-
-  state.bid=price;
-  state.leader="you";
-  state.time=CONFIG.timer;
-
-  logEvent("YOU bid "+money(price)+" for "+state.current.name);
-
-  speak("नई बोली "+price+" करोड़");
-
-  updateUI();
-  scheduleAI();
-}
-
-function aiMaximum(){
-  const p=state.current;
-  const slots=remaining("ai");
-
-  if(slots<=0) return 0;
-
-  const ratingFactor=Math.max(0.6,(p.rating-60)/35);
-
-  const roleNeed=state.squads.ai.filter(
-    x=>x.role===p.role
-  ).length;
-
-  const needFactor=roleNeed>=3?0.72:1;
-
-  const purseLimit=state.purses.ai-reservedBudget("ai");
-
-  return Math.max(
-    0,
-    Math.min(
-      purseLimit,
-      p.base*(1.3+ratingFactor)*needFactor+1.5
-    )
-  );
-}
-
-function scheduleAI(){
-  if(aiID) clearTimeout(aiID);
-
-  if(!state.running || locked || !state.current) return;
-  if(remaining("ai")<=0) return;
-  if(state.leader==="ai") return;
-
-  aiID=setTimeout(()=>{
-    aiID=null;
-
-    if(!state.running || locked || !state.current) return;
-    if(state.leader==="ai") return;
-
-    const opening=getOpeningPrice(state.current);
-
-    const next=Number(
-      (state.bid>0?state.bid+0.5:opening).toFixed(1)
-    );
-
-    const max=aiMaximum();
-
-    const shouldBid=
-      next<=max &&
-      canAfford("ai",next) &&
-      (Math.random()<0.76 || state.leader===null);
-
-    if(shouldBid){
-      state.bid=next;
-      state.leader="ai";
-      state.time=CONFIG.timer;
-
-      logEvent("AI bids "+money(next)+" for "+state.current.name);
-
-      if(next>=5){
-        speak("ए आई की बोली "+next+" करोड़");
-      }
-
-      updateUI();
-
-    }else{
-      if(state.leader==="you"){
-        logEvent("AI passes. You are leading.");
-      }else{
-        logEvent("AI passes on "+state.current.name);
-        closeLot();
-      }
+function shuffleArray(array) {
+    const copy = [...array];
+
+    for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
     }
 
-  },Math.floor(rand(1800,3500)));
+    return copy;
 }
 
-function closeLot(){
-  if(locked || !state.running) return;
+function uniquePlayers(array) {
+    const names = new Set();
 
-  locked=true;
-  stopClocks();
+    return array.filter(player => {
+        const key = player.name.toLowerCase();
 
-  if(state.leader==="you" && state.current){
-    sellPlayer("you");
+        if (names.has(key)) return false;
 
-  }else if(state.leader==="ai" && state.current){
-    sellPlayer("ai");
-
-  }else{
-    logEvent(state.current.name+" goes UNSOLD.");
-
-    speak("खिलाड़ी अनसोल्ड रहे");
-
-    updateUI();
-
-    nextID=setTimeout(nextLot,1800);
-  }
-}
-
-function sellPlayer(winner){
-  if(!state.current) return;
-
-  const p=state.current;
-
-  const price=state.bid>0?
-    state.bid:getOpeningPrice(p);
-
-  if(!canAfford(winner,price) || remaining(winner)<=0){
-    logEvent("Bid cancelled: squad or purse limit reached.");
-    nextID=setTimeout(nextLot,1200);
-    return;
-  }
-
-  state.purses[winner]=Number(
-    (state.purses[winner]-price).toFixed(1)
-  );
-
-  state.spent[winner]=Number(
-    (state.spent[winner]+price).toFixed(1)
-  );
-
-  state.squads[winner].push({...p,price});
-
-  p.sold=true;
-
-  logEvent(
-    "SOLD! "+p.name+" to "+
-    teamName(winner)+" for "+money(price)
-  );
-
-  speak(p.name+" बिक गए "+price+" करोड़ में");
-
-  updateUI();
-
-  if(state.squads.you.length>=CONFIG.teamSize &&
-     state.squads.ai.length>=CONFIG.teamSize){
-
-    nextID=setTimeout(finishGame,1800);
-
-  }else{
-    nextID=setTimeout(nextLot,2000);
-  }
-}
-
-function takePlayer(){
-  if(state.leader==="you" && !locked){
-    closeLot();
-  }
-}
-
-function passPlayer(){
-  if(!state.running || locked) return;
-
-  if(state.leader==="you"){
-    logEvent("You cannot pass while you are leading. Wait for the result.");
-    return;
-  }
-
-  if(state.leader==="ai"){
-    logEvent("You pass. Player sold to AI.");
-    closeLot();
-
-  }else{
-    logEvent("You pass on "+state.current.name);
-    closeLot();
-  }
-}
-
-function finishGame(poolEnded=false){
-  stopClocks();
-
-  locked=true;
-  state.running=false;
-
-  const you=state.squads.you.length;
-  const ai=state.squads.ai.length;
-
-  const youRating=state.squads.you.reduce(
-    (s,p)=>s+p.rating,0
-  );
-
-  const aiRating=state.squads.ai.reduce(
-    (s,p)=>s+p.rating,0
-  );
-
-  let result="AUCTION COMPLETED";
-
-  if(youRating>aiRating) result="YOU WIN THE AUCTION!";
-  if(aiRating>youRating) result="AI WINS THE AUCTION!";
-  if(youRating===aiRating) result="IT'S A DRAW!";
-
-  $("modalMedal").textContent=
-    youRating>=aiRating?"🏆":"🏅";
-
-  $("modalTitle").textContent=result;
-
-  $("modalBody").innerHTML=
-    `<p><b>${teamName("you")}</b>: ${you}/${CONFIG.teamSize} players</p>
-     <p><b>${teamName("ai")}</b>: ${ai}/${CONFIG.teamSize} players</p>
-     <p>Your squad rating: ${youRating}</p>
-     <p>AI squad rating: ${aiRating}</p>
-     <p>Your remaining purse: ${money(state.purses.you)}</p>
-     <p>AI remaining purse: ${money(state.purses.ai)}</p>
-     ${poolEnded?
-       "<p>Player pool finished before both squads were full.</p>":""}`;
-
-  $("overlay").classList.remove("hidden");
-
-  speak(result);
-  updateUI();
-}
-
-function goHome(){
-  stopClocks();
-
-  state.running=false;
-  locked=false;
-
-  $("game").classList.add("hidden");
-  $("overlay").classList.add("hidden");
-  $("picker").classList.add("hidden");
-  $("home").classList.remove("hidden");
-}
-
-function showFranchisePicker(){
-  $("home").classList.add("hidden");
-  $("picker").classList.remove("hidden");
-
-  $("teamGrid").innerHTML=TEAMS.map((t,i)=>
-    `<button class="team-card" data-team="${i}">
-      <span>${cleanName(t.name)}</span>
-      <small>SELECT TEAM</small>
-    </button>`
-  ).join("");
-
-  $("teamGrid").querySelectorAll("[data-team]").forEach(btn=>{
-    btn.addEventListener("click",()=>{
-      const t=TEAMS[Number(btn.dataset.team)];
-
-      state.mode="franchise";
-      state.team=t.name;
-      state.rival=t.rival;
-
-      startGame();
+        names.add(key);
+        return true;
     });
-  });
 }
 
-/* BUTTON EVENTS */
 
-$("megaBtn").addEventListener("click",()=>{
-  state.mode="mega";
-  state.team="YOUR TEAM";
-  state.rival="AI TEAM";
+/* ========== AUCTION POOL ========== */
 
-  startGame();
+function createMegaPool() {
+    return shuffleArray(
+        uniquePlayers(PLAYERS.map(player => ({...player})))
+    );
+}
+
+function createFranchisePool(teamName) {
+    return shuffleArray(
+        uniquePlayers(PLAYERS.map(player => ({...player})))
+    );
+}
+
+
+/* ========== RESET GAME ========== */
+
+function resetGameData() {
+    clearInterval(state.timerID);
+    clearTimeout(state.aiID);
+    clearTimeout(state.nextID);
+
+    state.pool = [];
+    state.index = 0;
+    state.lot = 0;
+    state.current = null;
+
+    state.purses.you = CONFIG.purse;
+    state.purses.ai = CONFIG.purse;
+
+    state.spent.you = 0;
+    state.spent.ai = 0;
+
+    state.squads.you = [];
+    state.squads.ai = [];
+
+    state.bid = 0;
+    state.leader = null;
+
+    state.time = CONFIG.timer;
+    state.running = false;
+
+    state.timerID = null;
+    state.aiID = null;
+    state.nextID = null;
+
+    state.log = [];
+}
+    /* =========================================
+   1. STOP ALL AUCTION TIMERS
+========================================= */
+
+function stopTimers() {
+    clearInterval(state.timerID);
+    clearTimeout(state.aiID);
+    clearTimeout(state.nextID);
+
+    state.timerID = null;
+    state.aiID = null;
+    state.nextID = null;
+}
+
+
+/* =========================================
+   2. AUCTION LOG
+========================================= */
+
+function logEvent(message, type = "") {
+    state.log.unshift({
+        message,
+        type,
+        time: new Date().toLocaleTimeString()
+    });
+
+    state.log = state.log.slice(0, 30);
+
+    const logBox = $("liveLog");
+
+    if (!logBox) return;
+
+    logBox.innerHTML = state.log.map(item => `
+        <div class="log-item ${item.type}">
+            <span>${item.message}</span>
+            <small>${item.time}</small>
+        </div>
+    `).join("");
+}
+
+
+/* =========================================
+   3. AUCTION VOICE
+========================================= */
+
+function speak(message) {
+    if (!state.voice) return;
+
+    if (!("speechSynthesis" in window)) return;
+
+    window.speechSynthesis.cancel();
+
+    const speech = new SpeechSynthesisUtterance(message);
+
+    speech.lang = "hi-IN";
+    speech.rate = 0.95;
+    speech.pitch = 1;
+
+    window.speechSynthesis.speak(speech);
+}
+
+
+/* =========================================
+   4. UPDATE AUCTION SCREEN
+========================================= */
+
+function updateUI() {
+
+    $("youTeam").textContent = state.team;
+    $("aiTeam").textContent = state.rival;
+
+    $("youPurse").textContent = money(state.purses.you);
+    $("aiPurse").textContent = money(state.purses.ai);
+
+    $("youCount").textContent = state.squads.you.length;
+    $("aiCount").textContent = state.squads.ai.length;
+
+    $("youSpent").textContent = money(state.spent.you);
+    $("aiSpent").textContent = money(state.spent.ai);
+
+    $("youSquadCount").textContent =
+        state.squads.you.length + "/" + CONFIG.teamSize;
+
+    $("aiSquadCount").textContent =
+        state.squads.ai.length + "/" + CONFIG.teamSize;
+
+    $("youList").innerHTML = state.squads.you.length
+        ? state.squads.you.map(player => `
+            <div class="squad-player">
+                <b>${player.name}</b>
+                <small>${player.role} · ${money(player.price)}</small>
+            </div>
+        `).join("")
+        : `<div class="empty">No players bought yet</div>`;
+
+    $("aiList").innerHTML = state.squads.ai.length
+        ? state.squads.ai.map(player => `
+            <div class="squad-player">
+                <b>${player.name}</b>
+                <small>${player.role} · ${money(player.price)}</small>
+            </div>
+        `).join("")
+        : `<div class="empty">No players bought yet</div>`;
+
+    $("lotLabel").textContent = "PLAYER LOT";
+    $("lotNo").textContent = state.lot;
+    $("lotTotal").textContent = state.pool.length;
+
+    $("timerPill").textContent = state.time + "s";
+
+    if (state.time <= 3) {
+        $("timerPill").classList.add("danger");
+    } else {
+        $("timerPill").classList.remove("danger");
+    }
+
+    const player = state.current;
+
+    if (player) {
+        $("initials").textContent =
+            player.name.split(" ").map(word => word[0]).slice(0, 2).join("");
+
+        $("playerName").textContent = player.name;
+        $("playerCountry").textContent = player.country;
+        $("playerRole").textContent = player.role;
+
+        $("basePrice").textContent = money(player.base);
+
+        $("chips").textContent =
+            "Rating " + player.rating + " · " + player.franchise;
+
+        $("currentBid").textContent =
+            state.bid > 0 ? money(state.bid) : money(player.base);
+
+        if (state.leader === "you") {
+            $("leaderText").textContent = state.team + " LEADING";
+        } else if (state.leader === "ai") {
+            $("leaderText").textContent = state.rival + " LEADING";
+        } else {
+            $("leaderText").textContent = "NO BIDS YET";
+        }
+    }
+
+    const userCanBid =
+        state.running &&
+        player &&
+        remaining("you") > 0 &&
+        canAfford("you", Math.max(player.base, state.bid + CONFIG.minimumBid));
+
+    ["bid05", "bid1", "bid2", "bid5"].forEach(id => {
+        const button = $(id);
+        if (button) button.disabled = !userCanBid;
+    });
+
+    $("takeBtn").disabled =
+        !state.running || state.leader !== "you";
+
+    $("passBtn").disabled = !state.running;
+
+    $("warningText").textContent =
+        state.leader === "you"
+            ? "You are leading! Press LE LO or wait."
+            : state.leader === "ai"
+                ? "AI is leading! Increase your bid or PASS."
+                : "Choose your bid and compete with AI.";
+}
+
+
+/* =========================================
+   5. START NEW AUCTION
+========================================= */
+
+function startGame(mode = "mega", teamName = null) {
+
+    stopTimers();
+    resetGameData();
+
+    state.mode = mode;
+
+    if (mode === "franchise" && teamName) {
+        const selected = TEAMS.find(team => team.name === teamName);
+
+        state.selectedTeam = teamName;
+        state.team = selected ? selected.full : teamName;
+
+        state.rival = selected
+            ? "AI " + selected.name
+            : "AI TEAM";
+
+        state.pool = createFranchisePool(teamName);
+
+        $("gameTitle").textContent = "FRANCHISE AUCTION";
+    } else {
+        state.selectedTeam = null;
+        state.team = "YOUR TEAM";
+        state.rival = "AI TEAM";
+
+        state.pool = createMegaPool();
+
+        $("gameTitle").textContent = "MEGA AUCTION";
+    }
+
+    $("home").classList.add("hidden");
+    $("picker").classList.add("hidden");
+    $("game").classList.remove("hidden");
+
+    logEvent("Welcome to the auction!", "system");
+    logEvent(state.pool.length + " players available in auction.", "system");
+
+    updateUI();
+
+    nextLot();
+}
+
+
+/* =========================================
+   6. LOAD NEXT PLAYER
+========================================= */
+
+function nextLot() {
+
+    stopTimers();
+
+    if (
+        state.squads.you.length >= CONFIG.teamSize &&
+        state.squads.ai.length >= CONFIG.teamSize
+    ) {
+        finishGame();
+        return;
+    }
+
+    if (state.index >= state.pool.length) {
+        finishGame();
+        return;
+    }
+
+    state.current = state.pool[state.index];
+
+    state.index++;
+    state.lot++;
+
+    state.bid = 0;
+    state.leader = null;
+
+    state.time = CONFIG.timer;
+    state.running = true;
+
+    const player = state.current;
+
+    logEvent(
+        "Next player: " + player.name + " · Base " + money(player.base),
+        "system"
+    );
+
+    speak(
+        "Agla khiladi " + player.name +
+        ". Base price " + player.base + " crore."
+    );
+
+    updateUI();
+
+    startAuctionTimer();
+
+    scheduleAI();
+}
+
+
+/* =========================================
+   7. RESET TIMER AFTER A BID
+========================================= */
+
+function resetAuctionTimer() {
+
+    state.time = CONFIG.timer;
+
+    updateUI();
+}
+
+
+/* =========================================
+   8. 10 SECOND AUCTION TIMER
+========================================= */
+
+function startAuctionTimer() {
+
+    clearInterval(state.timerID);
+
+    state.timerID = setInterval(() => {
+
+        if (!state.running) {
+            clearInterval(state.timerID);
+            return;
+        }
+
+        state.time--;
+
+        updateUI();
+
+        if (state.time <= 0) {
+            clearInterval(state.timerID);
+            state.timerID = null;
+
+            closeLot();
+        }
+
+    }, 1000);
+}
+
+
+/* =========================================
+   9. USER BID SYSTEM
+========================================= */
+
+function userBid(increase) {
+
+    if (!state.running || !state.current) return;
+
+    if (remaining("you") <= 0) {
+        $("warningText").textContent = "Your squad is already full.";
+        return;
+    }
+
+    const player = state.current;
+
+    const amount = roundMoney(
+        state.bid > 0
+            ? state.bid + increase
+            : player.base
+    );
+
+    if (!canAfford("you", amount)) {
+        $("warningText").textContent = "Not enough purse balance!";
+        return;
+    }
+
+    state.bid = amount;
+    state.leader = "you";
+
+    logEvent(
+        state.team + " bids " + money(amount),
+        "you-leading"
+    );
+
+    speak("Bid " + amount + " crore. " + state.team);
+
+    resetAuctionTimer();
+
+    clearTimeout(state.aiID);
+    scheduleAI();
+
+    updateUI();
+}
+
+
+/* =========================================
+   10. AI PLAYER ROLE NEED
+========================================= */
+
+function aiRoleNeed(role) {
+
+    const count = state.squads.ai.filter(
+        player => player.role === role
+    ).length;
+
+    const total = state.squads.ai.length;
+
+    if (role === "Batter") {
+        return count < 3 ? 1.35 : 0.8;
+    }
+
+    if (role === "Bowler") {
+        return count < 3 ? 1.35 : 0.8;
+    }
+
+    if (role === "All-Rounder") {
+        return count < 2 ? 1.3 : 0.9;
+    }
+
+    if (role === "Wicketkeeper") {
+        return count < 1 ? 1.5 : 0.7;
+    }
+
+    return total < 4 ? 1.2 : 0.9;
+}
+
+
+/* =========================================
+   11. AI MAXIMUM BID
+========================================= */
+
+function aiMaximumBid(player) {
+
+    if (remaining("ai") <= 0) return 0;
+
+    const remainingSlots = remaining("ai");
+
+    const reserve = Math.max(
+        0,
+        (remainingSlots - 1) * 0.5
+    );
+
+    const usableBudget = Math.max(
+        0,
+        state.purses.ai - reserve
+    );
+
+    const roleNeed = aiRoleNeed(player.role);
+
+    const ratingFactor = player.rating / 85;
+
+    const interest = roleNeed * ratingFactor;
+
+    const maximum = Math.min(
+        usableBudget,
+        Math.max(player.base, player.base * interest * 2.2)
+    );
+
+    return roundMoney(maximum);
+}
+
+
+/* =========================================
+   12. AI BIDDING SYSTEM
+========================================= */
+
+function scheduleAI() {
+
+    clearTimeout(state.aiID);
+
+    if (!state.running || !state.current) return;
+
+    if (remaining("ai") <= 0) return;
+
+    const player = state.current;
+
+    state.aiID = setTimeout(() => {
+
+        if (!state.running || state.current !== player) return;
+
+        const nextBid = roundMoney(
+            state.bid > 0
+                ? state.bid + 0.5
+                : player.base
+        );
+
+        const maximum = aiMaximumBid(player);
+
+        if (
+            nextBid <= maximum &&
+            canAfford("ai", nextBid)
+        ) {
+
+            const chance = Math.random();
+
+            if (chance < 0.72) {
+
+                state.bid = nextBid;
+                state.leader = "ai";
+
+                logEvent(
+                    state.rival + " bids " + money(nextBid),
+                    "ai-leading"
+                );
+
+                speak(
+                    state.rival + " bids " +
+                    nextBid + " crore."
+                );
+
+                resetAuctionTimer();
+
+                updateUI();
+
+                scheduleAI();
+
+                return;
+            }
+        }
+
+        logEvent(
+            state.rival + " is thinking...",
+            "system"
+        );
+
+        updateUI();
+
+    }, randomDelay(1500, 3000));
+}
+
+
+/* =========================================
+   13. PASS BUTTON
+========================================= */
+
+function passAuction() {
+
+    if (!state.running) return;
+
+    if (state.leader === "you") {
+        $("warningText").textContent =
+            "You are leading! Press LE LO or wait for the timer.";
+        return;
+    }
+
+    if (state.leader === "ai") {
+        logEvent(state.team + " passes.", "system");
+        closeLot();
+        return;
+    }
+
+    logEvent(state.team + " passes this player.", "system");
+
+    closeLot();
+}
+
+
+/* =========================================
+   14. LE LO BUTTON
+========================================= */
+
+function takePlayer() {
+
+    if (!state.running) return;
+
+    if (state.leader !== "you") {
+        $("warningText").textContent =
+            "You must be the highest bidder to buy this player.";
+        return;
+    }
+
+    closeLot();
+}
+
+
+/* =========================================
+   15. CLOSE CURRENT LOT
+========================================= */
+
+function closeLot() {
+
+    if (!state.running || !state.current) return;
+
+    state.running = false;
+
+    stopTimers();
+
+    const player = state.current;
+
+    if (state.leader === "you") {
+
+        sellPlayer("you", player, state.bid);
+
+    } else if (state.leader === "ai") {
+
+        sellPlayer("ai", player, state.bid);
+
+    } else {
+
+        logEvent(
+            player.name + " goes UNSOLD.",
+            "system"
+        );
+
+        speak(player.name + " unsold.");
+
+    }
+
+    updateUI();
+
+    state.nextID = setTimeout(() => {
+        nextLot();
+    }, 1800);
+}
+
+
+/* =========================================
+   16. SELL PLAYER
+========================================= */
+
+function sellPlayer(team, player, price) {
+
+    if (!player) return;
+
+    if (remaining(team) <= 0) {
+        logEvent("Squad full. Player not added.", "system");
+        return;
+    }
+
+    if (!canAfford(team, price)) {
+        logEvent("Insufficient purse. Player unsold.", "system");
+        return;
+    }
+
+    state.purses[team] = roundMoney(
+        state.purses[team] - price
+    );
+
+    state.spent[team] = roundMoney(
+        state.spent[team] + price
+    );
+
+    state.squads[team].push({
+        ...player,
+        price
+    });
+
+    const teamName = team === "you"
+        ? state.team
+        : state.rival;
+
+    logEvent(
+        player.name + " SOLD to " +
+        teamName + " for " + money(price),
+        team === "you" ? "you-leading" : "ai-leading"
+    );
+
+    speak(
+        player.name + " sold to " +
+        teamName + " for " + price + " crore."
+    );
+}
+
+
+/* =========================================
+   PART 3 COMPLETE
+   PART 4 WILL CONTINUE HERE
+========================================= */
+    /* =========================================
+   1. FRANCHISE TEAM SELECTION SCREEN
+========================================= */
+
+function showFranchisePicker() {
+
+    $("home").classList.add("hidden");
+    $("game").classList.add("hidden");
+    $("picker").classList.remove("hidden");
+
+    $("teamGrid").innerHTML = TEAMS.map(team => `
+        <button
+            type="button"
+            class="team-card"
+            data-team="${team.name}"
+        >
+            <strong>${team.name}</strong>
+            <span>${team.full}</span>
+        </button>
+    `).join("");
+}
+
+
+/* =========================================
+   2. OPEN SELECTED FRANCHISE AUCTION
+========================================= */
+
+function selectFranchise(teamName) {
+
+    const selected = TEAMS.find(
+        team => team.name === teamName
+    );
+
+    if (!selected) return;
+
+    startGame("franchise", selected.name);
+}
+
+
+/* =========================================
+   3. SHOW RESULT MODAL
+========================================= */
+
+function showModal(title, body, medal = "🏆") {
+
+    $("modalMedal").textContent = medal;
+    $("modalTitle").textContent = title;
+    $("modalBody").innerHTML = body;
+
+    $("overlay").classList.remove("hidden");
+}
+
+
+/* =========================================
+   4. HIDE RESULT MODAL
+========================================= */
+
+function hideModal() {
+    $("overlay").classList.add("hidden");
+}
+
+
+/* =========================================
+   5. AUCTION RESULT CALCULATION
+========================================= */
+
+function getTeamRating(team) {
+
+    const squad = state.squads[team];
+
+    if (!squad.length) return 0;
+
+    const total = squad.reduce(
+        (sum, player) => sum + player.rating,
+        0
+    );
+
+    return Math.round(total / squad.length);
+}
+
+
+/* =========================================
+   6. FINISH AUCTION
+========================================= */
+
+function finishGame() {
+
+    stopTimers();
+
+    state.running = false;
+
+    const youCount = state.squads.you.length;
+    const aiCount = state.squads.ai.length;
+
+    const youRating = getTeamRating("you");
+    const aiRating = getTeamRating("ai");
+
+    let title = "AUCTION COMPLETE";
+    let medal = "🏆";
+    let message = "";
+
+    if (youCount >= CONFIG.teamSize &&
+        aiCount >= CONFIG.teamSize) {
+
+        if (youRating > aiRating) {
+            title = "YOU WIN!";
+            medal = "🏆";
+            message = "Your squad has the higher average rating!";
+        } else if (aiRating > youRating) {
+            title = "AI WINS!";
+            medal = "🤖";
+            message = "The AI built the stronger squad this time.";
+        } else {
+            title = "IT'S A DRAW!";
+            medal = "🤝";
+            message = "Both squads have the same average rating.";
+        }
+
+    } else if (youCount > aiCount) {
+
+        title = "AUCTION FINISHED";
+        medal = "🏏";
+        message = "Your team bought more players.";
+
+    } else if (aiCount > youCount) {
+
+        title = "AUCTION FINISHED";
+        medal = "🤖";
+        message = "AI bought more players.";
+
+    } else {
+
+        title = "AUCTION FINISHED";
+        medal = "🏏";
+        message = "The player pool has ended.";
+    }
+
+    const resultHTML = `
+        <p>${message}</p>
+
+        <div class="result-grid">
+            <div>
+                <h3>${state.team}</h3>
+                <h2>${youCount}/${CONFIG.teamSize}</h2>
+                <p>Average rating: ${youRating}</p>
+                <p>Spent: ${money(state.spent.you)}</p>
+                <p>Remaining: ${money(state.purses.you)}</p>
+            </div>
+
+            <div>
+                <h3>${state.rival}</h3>
+                <h2>${aiCount}/${CONFIG.teamSize}</h2>
+                <p>Average rating: ${aiRating}</p>
+                <p>Spent: ${money(state.spent.ai)}</p>
+                <p>Remaining: ${money(state.purses.ai)}</p>
+            </div>
+        </div>
+
+        <p>
+            Players remaining in pool:
+            ${Math.max(0, state.pool.length - state.index)}
+        </p>
+    `;
+
+    logEvent("AUCTION COMPLETED!", "system");
+
+    speak("Auction complete. " + title);
+
+    updateUI();
+
+    showModal(title, resultHTML, medal);
+}
+
+
+/* =========================================
+   7. RETURN TO HOME SCREEN
+========================================= */
+
+function goHome() {
+
+    stopTimers();
+
+    state.running = false;
+
+    if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+    }
+
+    hideModal();
+
+    $("game").classList.add("hidden");
+    $("picker").classList.add("hidden");
+    $("home").classList.remove("hidden");
+}
+
+
+/* =========================================
+   8. HELP POPUP
+========================================= */
+
+function showHelp() {
+
+    const helpHTML = `
+        <h3>HOW TO PLAY</h3>
+
+        <p><b>1.</b> Select Mega Auction or Franchise Auction.</p>
+
+        <p><b>2.</b> Every team starts with ₹100 Cr purse.</p>
+
+        <p><b>3.</b> Build a squad of 8 players.</p>
+
+        <p><b>4.</b> Use the bid buttons to increase your offer.</p>
+
+        <p><b>5.</b> AI will compete with you for players.</p>
+
+        <p><b>6.</b> Press LE LO when you are the highest bidder.</p>
+
+        <p><b>7.</b> Press PASS to leave the current player.</p>
+
+        <p><b>8.</b> Each auction turn has a 10-second timer.</p>
+
+        <p><b>9.</b> Manage your purse carefully and complete your squad.</p>
+    `;
+
+    showModal("AUCTION GUIDE", helpHTML, "📖");
+}
+
+
+/* =========================================
+   9. RESTART CURRENT AUCTION
+========================================= */
+
+function restartAuction() {
+
+    const oldMode = state.mode;
+    const oldTeam = state.selectedTeam;
+
+    hideModal();
+
+    if (oldMode === "franchise" && oldTeam) {
+        startGame("franchise", oldTeam);
+    } else {
+        startGame("mega");
+    }
+}
+
+
+/* =========================================
+   10. VOICE SETTING
+========================================= */
+
+function toggleVoice() {
+
+    state.voice = !state.voice;
+
+    $("soundBtn").textContent = state.voice
+        ? "🔊 SOUND ON"
+        : "🔇 SOUND OFF";
+
+    if (!state.voice && "speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+    }
+
+    if (state.voice) {
+        speak("Voice enabled");
+    }
+}
+
+
+/* =========================================
+   PART 4 COMPLETE
+   PART 5 WILL CONNECT ALL BUTTONS
+========================================= */
+    /* =========================================
+   1. MEGA AUCTION BUTTON
+========================================= */
+
+$("megaBtn").addEventListener("click", () => {
+    startGame("mega");
 });
 
-$("franchiseBtn").addEventListener(
-  "click",showFranchisePicker
-);
 
-$("backBtn").addEventListener("click",goHome);
-$("homeBtn").addEventListener("click",goHome);
+/* =========================================
+   2. FRANCHISE AUCTION BUTTON
+========================================= */
 
-$("bid05").addEventListener("click",()=>userBid(0.5));
-$("bid1").addEventListener("click",()=>userBid(1));
-$("bid2").addEventListener("click",()=>userBid(2));
-$("bid5").addEventListener("click",()=>userBid(5));
-
-$("takeBtn").addEventListener("click",takePlayer);
-$("passBtn").addEventListener("click",passPlayer);
-
-$("soundBtn").addEventListener("click",()=>{
-  state.voice=!state.voice;
-
-  $("soundBtn").textContent=
-    state.voice?"🔊 VOICE ON":"🔇 VOICE OFF";
-
-  if(!state.voice && "speechSynthesis" in window){
-    speechSynthesis.cancel();
-  }else{
-    speak("हिंदी कमेंट्री चालू है");
-  }
+$("franchiseBtn").addEventListener("click", () => {
+    showFranchisePicker();
 });
 
-$("helpBtn").addEventListener("click",()=>{
-  $("modalMedal").textContent="📘";
-  $("modalTitle").textContent="HOW TO PLAY";
 
-  $("modalBody").innerHTML=
-    `<p>1. Choose your bid: +0.5, +1, +2 or +5 Cr.</p>
-     <p>2. AI will compete against your bids.</p>
-     <p>3. Press LE LO when you are leading to buy the player.</p>
-     <p>4. Press PASS to leave the player.</p>
-     <p>5. Each team tries to complete an 8-player squad.</p>
-     <p>6. Keep enough purse for your remaining players.</p>`;
+/* =========================================
+   3. BACK BUTTON
+========================================= */
 
-  $("overlay").classList.remove("hidden");
+$("backBtn").addEventListener("click", () => {
+
+    $("picker").classList.add("hidden");
+    $("home").classList.remove("hidden");
+
 });
 
-$("playAgain").addEventListener("click",()=>{
-  $("overlay").classList.add("hidden");
-  startGame();
+
+/* =========================================
+   4. FRANCHISE TEAM SELECTION
+========================================= */
+
+$("teamGrid").addEventListener("click", event => {
+
+    const button = event.target.closest("[data-team]");
+
+    if (!button) return;
+
+    const teamName = button.dataset.team;
+
+    selectFranchise(teamName);
+
 });
 
-/* INITIAL SCREEN */
 
-$("soundBtn").textContent="🔊 VOICE ON";
-updateUI();
+/* =========================================
+   5. BID BUTTONS
+========================================= */
+
+$("bid05").addEventListener("click", () => {
+    userBid(0.5);
+});
+
+$("bid1").addEventListener("click", () => {
+    userBid(1);
+});
+
+$("bid2").addEventListener("click", () => {
+    userBid(2);
+});
+
+$("bid5").addEventListener("click", () => {
+    userBid(5);
+});
+
+
+/* =========================================
+   6. LE LO BUTTON
+========================================= */
+
+$("takeBtn").addEventListener("click", () => {
+    takePlayer();
+});
+
+
+/* =========================================
+   7. PASS BUTTON
+========================================= */
+
+$("passBtn").addEventListener("click", () => {
+    passAuction();
+});
+
+
+/* =========================================
+   8. SOUND BUTTON
+========================================= */
+
+$("soundBtn").addEventListener("click", () => {
+    toggleVoice();
+});
+
+
+/* =========================================
+   9. HELP BUTTON
+========================================= */
+
+$("helpBtn").addEventListener("click", () => {
+    showHelp();
+});
+
+
+/* =========================================
+   10. HOME BUTTON
+========================================= */
+
+$("homeBtn").addEventListener("click", () => {
+    goHome();
+});
+
+
+/* =========================================
+   11. RESTART BUTTON
+========================================= */
+
+$("playAgain").addEventListener("click", () => {
+    restartAuction();
+});
+
+
+/* =========================================
+   12. MODAL HOME / CLOSE BUTTON
+========================================= */
+
+$("modalHomeBtn").addEventListener("click", () => {
+
+    if ($("modalTitle").textContent === "AUCTION GUIDE") {
+        hideModal();
+    } else {
+        goHome();
+    }
+
+});
+
+
+/* =========================================
+   13. INITIAL SCREEN SETTINGS
+========================================= */
+
+$("home").classList.remove("hidden");
+$("picker").classList.add("hidden");
+$("game").classList.add("hidden");
+$("overlay").classList.add("hidden");
+
+$("soundBtn").textContent = "🔊 SOUND ON";
+
+
+/* =========================================
+   14. FINAL INITIALIZATION
+========================================= */
+
+console.log("Auction website initialized.");
+console.log("Available players:", PLAYERS.length);
+console.log("Auction purse:", CONFIG.purse);
+console.log("Squad size:", CONFIG.teamSize);
+console.log("Auction timer:", CONFIG.timer);
+
+
+/* =========================================
+   END OF JAVASCRIPT
+========================================= */
 
 </script>
 </body>
 </html>
+    
