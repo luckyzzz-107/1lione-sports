@@ -1,1063 +1,350 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ultimate Cricket Auction | YOU vs AI</title>
 <style>
-  * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: 'Courier New', monospace;
-  }
-
-  body {
-    background: #0a0e14;
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
-    position: relative;
-    overflow: hidden;
-  }
-
-  body::before {
-    content: '';
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: 
-      linear-gradient(rgba(0, 255, 136, 0.05) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(0, 255, 136, 0.05) 1px, transparent 1px);
-    background-size: 50px 50px;
-    z-index: -2;
-    animation: gridPulse 3s ease-in-out infinite;
-  }
-
-  @keyframes gridPulse {
-    0%, 100% { opacity: 0.5; }
-    50% { opacity: 1; }
-  }
-
-  body::after {
-    content: '';
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    width: 600px;
-    height: 600px;
-    background: radial-gradient(circle, rgba(0, 255, 136, 0.05) 0%, transparent 70%);
-    transform: translate(-50%, -50%);
-    z-index: -1;
-    animation: glowPulse 4s ease-in-out infinite;
-  }
-
-  @keyframes glowPulse {
-    0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.5; }
-    50% { transform: translate(-50%, -50%) scale(1.5); opacity: 1; }
-  }
-
-  .laser {
-    position: fixed;
-    height: 3px;
-    z-index: -1;
-    animation: laserScan 4s infinite linear;
-    box-shadow: 0 0 20px currentColor, 0 0 40px currentColor, 0 0 80px currentColor;
-    border-radius: 50%;
-    opacity: 0.7;
-  }
-
-  .laser1 {
-    width: 100%;
-    background: linear-gradient(90deg, transparent, #00ff88, transparent);
-    color: #00ff88;
-    top: 10%;
-    animation-delay: 0s;
-    height: 4px;
-  }
-
-  .laser2 {
-    width: 100%;
-    background: linear-gradient(90deg, transparent, #00ccff, transparent);
-    color: #00ccff;
-    top: 25%;
-    animation-delay: 0.8s;
-    height: 3px;
-  }
-
-  .laser3 {
-    width: 100%;
-    background: linear-gradient(90deg, transparent, #ff6600, transparent);
-    color: #ff6600;
-    top: 40%;
-    animation-delay: 1.6s;
-    height: 4px;
-  }
-
-  .laser4 {
-    width: 100%;
-    background: linear-gradient(90deg, transparent, #ff00ff, transparent);
-    color: #ff00ff;
-    top: 55%;
-    animation-delay: 2.4s;
-    height: 3px;
-  }
-
-  .laser5 {
-    width: 100%;
-    background: linear-gradient(90deg, transparent, #ffff00, transparent);
-    color: #ffff00;
-    top: 70%;
-    animation-delay: 3.2s;
-    height: 4px;
-  }
-
-  .laser6 {
-    width: 100%;
-    background: linear-gradient(90deg, transparent, #ff0000, transparent);
-    color: #ff0000;
-    top: 15%;
-    animation-delay: 0.4s;
-    height: 2px;
-  }
-
-  .laser7 {
-    width: 100%;
-    background: linear-gradient(90deg, transparent, #00ff00, transparent);
-    color: #00ff00;
-    top: 35%;
-    animation-delay: 1.2s;
-    height: 3px;
-  }
-
-  .laser8 {
-    width: 100%;
-    background: linear-gradient(90deg, transparent, #0066ff, transparent);
-    color: #0066ff;
-    top: 50%;
-    animation-delay: 2s;
-    height: 4px;
-  }
-
-  .laser9 {
-    width: 100%;
-    background: linear-gradient(90deg, transparent, #ff66ff, transparent);
-    color: #ff66ff;
-    top: 65%;
-    animation-delay: 2.8s;
-    height: 3px;
-  }
-
-  .laser10 {
-    width: 100%;
-    background: linear-gradient(90deg, transparent, #66ffcc, transparent);
-    color: #66ffcc;
-    top: 85%;
-    animation-delay: 3.6s;
-    height: 4px;
-  }
-
-  @keyframes laserScan {
-    0% {
-      transform: translateX(-100%) scaleX(0.5);
-      opacity: 0;
-    }
-    10% {
-      opacity: 1;
-      transform: translateX(-80%) scaleX(1);
-    }
-    90% {
-      opacity: 1;
-      transform: translateX(80%) scaleX(1);
-    }
-    100% {
-      transform: translateX(100%) scaleX(0.5);
-      opacity: 0;
-    }
-  }
-
-  .particle {
-    position: fixed;
-    width: 3px;
-    height: 3px;
-    background: #00ff88;
-    border-radius: 50%;
-    z-index: -1;
-    animation: particleFloat 8s infinite linear;
-    box-shadow: 0 0 10px #00ff88;
-  }
-
-  .particle:nth-child(1) { left: 10%; animation-delay: 0s; }
-  .particle:nth-child(2) { left: 30%; animation-delay: 1s; }
-  .particle:nth-child(3) { left: 50%; animation-delay: 2s; }
-  .particle:nth-child(4) { left: 70%; animation-delay: 3s; }
-  .particle:nth-child(5) { left: 90%; animation-delay: 4s; }
-  .particle:nth-child(6) { left: 20%; animation-delay: 5s; }
-  .particle:nth-child(7) { left: 40%; animation-delay: 6s; }
-  .particle:nth-child(8) { left: 60%; animation-delay: 7s; }
-  .particle:nth-child(9) { left: 80%; animation-delay: 8s; }
-  .particle:nth-child(10) { left: 95%; animation-delay: 9s; }
-
-  @keyframes particleFloat {
-    0% {
-      transform: translateY(100vh) scale(0);
-      opacity: 0;
-    }
-    10% {
-      opacity: 1;
-      transform: translateY(80vh) scale(1);
-    }
-    90% {
-      opacity: 1;
-      transform: translateY(10vh) scale(1);
-    }
-    100% {
-      transform: translateY(-10vh) scale(0);
-      opacity: 0;
-    }
-  }
-
-  .code-text {
-    position: fixed;
-    color: rgba(0, 255, 136, 0.08);
-    font-family: 'Courier New', monospace;
-    font-size: 14px;
-    z-index: -1;
-    animation: floatCode 12s infinite linear;
-    white-space: nowrap;
-    text-shadow: 0 0 20px rgba(0, 255, 136, 0.1);
-  }
-
-  .code1 { top: 5%; left: 20%; animation-delay: 0s; font-size: 16px; }
-  .code2 { top: 15%; left: 60%; animation-delay: 2s; font-size: 14px; }
-  .code3 { top: 25%; left: 40%; animation-delay: 4s; font-size: 18px; }
-  .code4 { top: 35%; left: 80%; animation-delay: 6s; font-size: 12px; }
-  .code5 { top: 45%; left: 10%; animation-delay: 8s; font-size: 16px; }
-  .code6 { top: 55%; left: 70%; animation-delay: 3s; font-size: 14px; }
-  .code7 { top: 65%; left: 30%; animation-delay: 5s; font-size: 18px; }
-  .code8 { top: 75%; left: 50%; animation-delay: 7s; font-size: 12px; }
-  .code9 { top: 85%; left: 90%; animation-delay: 1s; font-size: 16px; }
-  .code10 { top: 95%; left: 15%; animation-delay: 9s; font-size: 14px; }
-
-  @keyframes floatCode {
-    0% {
-      transform: translateY(100vh) rotate(0deg);
-      opacity: 0;
-    }
-    10% {
-      opacity: 0.12;
-    }
-    90% {
-      opacity: 0.12;
-    }
-    100% {
-      transform: translateY(-100vh) rotate(360deg);
-      opacity: 0;
-    }
-  }
-
-  .container {
-    background: rgba(10, 14, 20, 0.92);
-    padding: 50px;
-    border-radius: 25px;
-    width: 700px;
-    max-width: 100%;
-    border: 2px solid #00ff88;
-    box-shadow: 0 0 30px rgba(0, 255, 136, 0.2), 0 0 60px rgba(0, 204, 255, 0.1), inset 0 0 30px rgba(0, 255, 136, 0.05);
-    backdrop-filter: blur(10px);
-    position: relative;
-    z-index: 1;
-  }
-
-  .container::before {
-    content: '';
-    position: absolute;
-    top: -2px;
-    left: -2px;
-    right: -2px;
-    bottom: -2px;
-    background: linear-gradient(45deg, #00ff88, #00ccff, #ff00ff, #00ff88);
-    background-size: 300% 300%;
-    border-radius: 27px;
-    z-index: -1;
-    animation: borderGlow 4s ease-in-out infinite;
-    opacity: 0.3;
-  }
-
-  @keyframes borderGlow {
-    0%, 100% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-  }
-
-  .college-header {
-    text-align: center;
-    margin-bottom: 30px;
-    padding-bottom: 20px;
-    border-bottom: 2px solid #00ff88;
-    position: relative;
-  }
-
-  .college-header::after {
-    content: '';
-    position: absolute;
-    bottom: -4px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 50%;
-    height: 2px;
-    background: linear-gradient(90deg, transparent, #00ff88, transparent);
-    animation: headerLine 3s ease-in-out infinite;
-  }
-
-  @keyframes headerLine {
-    0%, 100% { width: 50%; opacity: 0.5; }
-    50% { width: 80%; opacity: 1; }
-  }
-
-  .college-name {
-    color: #00ff88;
-    font-size: 32px;
-    font-weight: bold;
-    letter-spacing: 2px;
-    margin-bottom: 8px;
-    text-shadow: 0 0 20px rgba(0, 255, 136, 0.5), 0 0 40px rgba(0, 255, 136, 0.2);
-    animation: textGlow 2s ease-in-out infinite;
-  }
-
-  @keyframes textGlow {
-    0%, 100% { text-shadow: 0 0 20px rgba(0, 255, 136, 0.5); }
-    50% { text-shadow: 0 0 30px rgba(0, 255, 136, 0.8), 0 0 60px rgba(0, 255, 136, 0.4); }
-  }
-
-  .dept-name {
-    color: #00ccff;
-    font-size: 24px;
-    letter-spacing: 3px;
-    text-shadow: 0 0 20px rgba(0, 204, 255, 0.5);
-  }
-
-  .progress-bar {
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 30px;
-    position: relative;
-  }
-
-  .progress-bar::before {
-    content: '';
-    position: absolute;
-    top: 50%;
-    left: 10%;
-    right: 10%;
-    height: 2px;
-    background: linear-gradient(90deg, #00ff88, #00ccff);
-    transform: translateY(-50%);
-    z-index: 0;
-    animation: progressBar 2s ease-in-out infinite;
-  }
-
-  @keyframes progressBar {
-    0%, 100% { opacity: 0.3; }
-    50% { opacity: 1; }
-  }
-
-  .progress-step {
-    width: 55px;
-    height: 55px;
-    border-radius: 50%;
-    background: #0a0e14;
-    border: 2px solid #00ff88;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #00ff88;
-    font-weight: bold;
-    font-size: 22px;
-    transition: all 0.3s;
-    position: relative;
-    z-index: 1;
-  }
-
-  .progress-step.active {
-    background: #00ff88;
-    border-color: #00ff88;
-    color: #0a0e14;
-    box-shadow: 0 0 20px rgba(0, 255, 136, 0.5), 0 0 40px rgba(0, 255, 136, 0.2);
-    animation: stepPulse 1.5s ease-in-out infinite;
-  }
-
-  @keyframes stepPulse {
-    0%, 100% { box-shadow: 0 0 20px rgba(0, 255, 136, 0.5); }
-    50% { box-shadow: 0 0 40px rgba(0, 255, 136, 0.8), 0 0 80px rgba(0, 255, 136, 0.4); }
-  }
-
-  .progress-step.done {
-    background: #00ccff;
-    border-color: #00ccff;
-    color: #0a0e14;
-    box-shadow: 0 0 20px rgba(0, 204, 255, 0.5);
-  }
-
-  .page {
-    display: none;
-    animation: fadeIn 0.5s ease-in-out;
-  }
-
-  @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  .page.active {
-    display: block;
-  }
-
-  h2 {
-    color: #00ff88;
-    text-align: center;
-    margin-bottom: 30px;
-    font-size: 28px;
-    text-shadow: 0 0 10px rgba(0, 255, 136, 0.3);
-  }
-
-  input, select {
-    width: 100%;
-    padding: 22px 25px;
-    margin: 15px 0;
-    background: #111820;
-    border: 2px solid #00ff88;
-    border-radius: 12px;
-    color: #b3ffd9;
-    font-size: 22px;
-    font-family: 'Courier New', monospace;
-    transition: all 0.3s;
-  }
-
-  input:focus, select:focus {
-    outline: none;
-    border-color: #00ccff;
-    box-shadow: 0 0 25px rgba(0, 204, 255, 0.3);
-    background: #0d1520;
-    transform: scale(1.02);
-  }
-
-  input::placeholder {
-    color: #44cc88;
-    font-size: 20px;
-    opacity: 0.8;
-  }
-
-  select {
-    color: #b3ffd9;
-    cursor: pointer;
-  }
-
-  select option {
-    background: #0a0e14;
-    color: #b3ffd9;
-    font-size: 18px;
-    padding: 10px;
-  }
-
-  .btn-group {
-    display: flex;
-    gap: 15px;
-    margin-top: 30px;
-  }
-
-  button {
-    flex: 1;
-    padding: 22px;
-    border: none;
-    border-radius: 12px;
-    font-size: 22px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: all 0.3s;
-    font-family: 'Courier New', monospace;
-    position: relative;
-    overflow: hidden;
-  }
-
-  button::after {
-    content: '';
-    position: absolute;
-    top: -50%;
-    left: -50%;
-    width: 200%;
-    height: 200%;
-    background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 60%);
-    transform: scale(0);
-    transition: transform 0.5s;
-  }
-
-  button:hover::after {
-    transform: scale(1);
-  }
-
-  .btn-next {
-    background: #00ff88;
-    color: #0a0e14;
-  }
-
-  .btn-next:hover {
-    background: #00ccff;
-    box-shadow: 0 0 30px rgba(0, 255, 136, 0.5);
-    transform: scale(1.05);
-  }
-
-  .btn-back {
-    background: #1a1a1a;
-    color: #00ff88;
-    border: 2px solid #00ff88;
-  }
-
-  .btn-back:hover {
-    background: #2a2a2a;
-    transform: scale(1.05);
-  }
-
-  .btn-submit {
-    background: #00ccff;
-    color: #0a0e14;
-    font-size: 24px;
-  }
-
-  .btn-submit:hover {
-    background: #00ff88;
-    box-shadow: 0 0 30px rgba(0, 204, 255, 0.5);
-    transform: scale(1.05);
-  }
-
-  .btn-submit:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-    transform: none !important;
-  }
-
-  .btn-submit:disabled:hover {
-    box-shadow: none !important;
-  }
-
-  .radio-group {
-    display: flex;
-    gap: 20px;
-    margin: 25px 0;
-  }
-
-  .radio-card {
-    flex: 1;
-    padding: 35px 20px;
-    background: #0a0e14;
-    border: 2px solid #00ff88;
-    border-radius: 15px;
-    text-align: center;
-    cursor: pointer;
-    transition: all 0.3s;
-  }
-
-  .radio-card:hover {
-    border-color: #00ccff;
-    background: rgba(0, 255, 136, 0.08);
-    box-shadow: 0 0 20px rgba(0, 255, 136, 0.15);
-    transform: scale(1.02);
-  }
-
-  .radio-card.selected {
-    border-color: #00ccff;
-    background: rgba(0, 255, 136, 0.15);
-    box-shadow: 0 0 25px rgba(0, 255, 136, 0.3);
-    transform: scale(1.02);
-  }
-
-  .radio-card input {
-    display: none;
-  }
-
-  .radio-card span {
-    color: #b3ffd9;
-    font-size: 26px;
-    font-weight: bold;
-  }
-
-  .captcha-container {
-    background: #111820;
-    border: 2px solid #00ff88;
-    border-radius: 12px;
-    padding: 25px;
-    margin: 20px 0;
-  }
-
-  .captcha-row {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    margin: 10px 0;
-  }
-
-  .captcha-row label {
-    color: #b3ffd9;
-    font-size: 20px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    cursor: pointer;
-  }
-
-  .captcha-row input[type="checkbox"] {
-    width: 25px;
-    height: 25px;
-    margin: 0;
-    cursor: pointer;
-    accent-color: #00ff88;
-  }
-
-  .captcha-puzzle {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    margin: 15px 0;
-    flex-wrap: wrap;
-  }
-
-  .captcha-puzzle span {
-    color: #00ff88;
-    font-size: 28px;
-    font-weight: bold;
-    background: #0a0e14;
-    padding: 10px 20px;
-    border-radius: 8px;
-    border: 1px solid #00ff88;
-  }
-
-  .captcha-puzzle input {
-    flex: 1;
-    min-width: 150px;
-    margin: 0;
-    padding: 15px 20px;
-    font-size: 20px;
-  }
-
-  .captcha-error {
-    color: #ff4444;
-    font-size: 16px;
-    margin-top: 10px;
-    display: none;
-  }
-
-  .captcha-error.show {
-    display: block;
-  }
-
-  .sport-label {
-    color: #00ff88;
-    margin-bottom: 10px;
-    font-size: 18px;
-  }
-
-  .sport-label-optional {
-    color: #00ccff;
-    margin: 15px 0 10px 0;
-    font-size: 18px;
-  }
-
-  .sport-info {
-    color: #669988;
-    margin-top: 10px;
-    font-size: 14px;
-    text-align: center;
-  }
-
-  .success-message {
-    display: none;
-    text-align: center;
-    color: #00ff88;
-    font-size: 26px;
-    padding: 40px 0;
-  }
-
-  .success-message.show {
-    display: block;
-    animation: fadeIn 0.5s ease-in-out;
-  }
-
-  #page5 p {
-    color: #b3ffd9 !important;
-    font-size: 22px !important;
-  }
-
-  @media (max-width: 600px) {
-    .container {
-      padding: 25px;
-    }
-    input, select {
-      padding: 18px 20px;
-      font-size: 18px;
-    }
-    input::placeholder {
-      font-size: 16px;
-    }
-    .radio-card span {
-      font-size: 20px;
-    }
-    .college-name {
-      font-size: 24px;
-    }
-    .dept-name {
-      font-size: 18px;
-    }
-    .captcha-puzzle {
-      flex-direction: column;
-      align-items: stretch;
-    }
-  }
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--gold:#f5c451;--bg:#080b12;--panel:#111827;--muted:#9ca3af}
+body{background:var(--bg);color:#fff;font-family:Arial,sans-serif;min-height:100vh}
+button,select{font:inherit}
+button{cursor:pointer;border:0}
+header{padding:18px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #292d39;background:#0c101a}
+.logo{font-weight:900;font-size:21px;color:var(--gold);letter-spacing:1px}
+.logo span{color:white}
+.top-tag{color:#aaa;font-size:12px}
+main{max-width:1100px;margin:auto;padding:25px 16px 50px}
+h1{text-align:center;font-size:clamp(25px,5vw,42px);color:var(--gold);margin:18px 0 8px}
+.sub{text-align:center;color:#9ca3af;margin-bottom:25px;font-size:13px}
+.screen{display:none}
+.screen.active{display:block}
+.panel{background:var(--panel);border:1px solid #303747;border-radius:16px;padding:20px;margin-bottom:16px}
+.section-title{color:var(--gold);font-weight:bold;margin-bottom:14px}
+.mode-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.mode{background:#171f2e;border:1px solid #384256;border-radius:14px;padding:24px 12px;text-align:center}
+.mode h2{color:var(--gold);font-size:22px;margin-bottom:8px}
+.mode p{font-size:13px;color:#aaa;line-height:1.6}
+.btn{background:var(--gold);color:#17120a;font-weight:900;padding:13px 20px;border-radius:9px}
+.btn:hover{filter:brightness(1.12)}
+.btn.secondary{background:#273248;color:#fff}
+.btn.danger{background:#a8323d;color:#fff}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.mode .btn{margin-top:17px;width:100%}
+.info{color:#9ca3af;font-size:12px;line-height:1.7;margin-top:15px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:15px}
+.stat{background:#151c2a;padding:13px;border-radius:12px;text-align:center;border:1px solid #2b3547}
+.stat small{display:block;color:#aaa;font-size:11px;margin-bottom:6px}
+.stat strong{font-size:20px;color:var(--gold)}
+.auction-layout{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}
+.player-card{text-align:center;overflow:hidden}
+.player-photo{height:250px;width:100%;object-fit:cover;object-position:top;background:#202b3c;border-radius:12px}
+.player-name{font-size:28px;margin:14px 0 6px}
+.player-meta{color:#aeb7c8;font-size:13px}
+.role{display:inline-block;background:#27364e;color:var(--gold);padding:6px 12px;border-radius:20px;font-size:12px;margin:10px 0}
+.rating{font-size:27px;color:var(--gold);font-weight:bold;margin:8px}
+.bid-price{font-size:35px;font-weight:900;color:var(--gold);margin:10px}
+.bid-label{font-size:11px;color:#aaa}
+.timer{font-size:14px;color:#ffbd54;margin:12px}
+.bid-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}
+.bid-actions .btn{padding:15px 5px}
+.side-title{color:var(--gold);font-weight:bold;margin-bottom:12px}
+.team-box{background:#151c2a;border-radius:11px;padding:14px;margin-bottom:12px}
+.team-head{display:flex;justify-content:space-between;font-weight:bold;margin-bottom:8px}
+.team-head span:last-child{color:var(--gold)}
+.progress{height:7px;background:#303747;border-radius:10px;overflow:hidden;margin:8px 0}
+.progress i{display:block;height:100%;background:var(--gold);width:100%}
+.player-list{max-height:235px;overflow:auto}
+.player-row{display:flex;justify-content:space-between;gap:5px;padding:9px 0;border-bottom:1px solid #303747;font-size:12px}
+.player-row span:last-child{color:var(--gold);white-space:nowrap}
+.log{background:#090e17;padding:12px;border-radius:10px;height:125px;overflow:auto;font-size:12px;color:#b9c2d0;line-height:1.8}
+.log div{border-bottom:1px solid #1e293b}
+.result-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.result-team{background:#151c2a;border-radius:12px;padding:15px}
+.result-team h3{color:var(--gold);margin-bottom:10px}
+.result-team p{font-size:13px;color:#ddd;line-height:1.9}
+.winner{text-align:center;font-size:25px;color:var(--gold);font-weight:900;padding:22px}
+footer{text-align:center;color:#667085;padding:20px;font-size:11px}
+@media(max-width:700px){
+ .auction-layout{grid-template-columns:1fr}
+ .mode-grid{grid-template-columns:1fr}
+ .stats{gap:6px}
+ .stat{padding:10px 4px}
+ .stat strong{font-size:16px}
+ .player-photo{height:230px}
+ .result-grid{grid-template-columns:1fr}
+ header{padding:15px}
+}
 </style>
 </head>
 <body>
+<header>
+ <div class="logo">🏏 CRICKET <span>AUCTION</span></div>
+ <div class="top-tag">ULTIMATE EDITION · YOU vs AI</div>
+</header>
 
-<div class="particle"></div>
-<div class="particle"></div>
-<div class="particle"></div>
-<div class="particle"></div>
-<div class="particle"></div>
-<div class="particle"></div>
-<div class="particle"></div>
-<div class="particle"></div>
-<div class="particle"></div>
-<div class="particle"></div>
+<main>
+<h1>YOU vs AI</h1>
+<p class="sub">BUILD YOUR DREAM CRICKET TEAM</p>
 
-<div class="laser laser1"></div>
-<div class="laser laser2"></div>
-<div class="laser laser3"></div>
-<div class="laser laser4"></div>
-<div class="laser laser5"></div>
-<div class="laser laser6"></div>
-<div class="laser laser7"></div>
-<div class="laser laser8"></div>
-<div class="laser laser9"></div>
-<div class="laser laser10"></div>
+<section id="home" class="screen active">
+ <div class="panel">
+  <div class="section-title">SELECT YOUR AUCTION FORMAT</div>
+  <div class="mode-grid">
+   <div class="mode">
+    <h2>5 vs 5</h2>
+    <p>Build a team of 5 players<br>Starting purse: ₹50 Crore<br>10 players in auction pool</p>
+    <button class="btn" onclick="startGame(5)">START AUCTION</button>
+   </div>
+   <div class="mode">
+    <h2>11 vs 11</h2>
+    <p>Build a full team of 11 players<br>Starting purse: ₹100 Crore<br>25 players in auction pool</p>
+    <button class="btn" onclick="startGame(11)">START AUCTION</button>
+   </div>
+  </div>
+  <p class="info">Play against an AI auction manager. Bid carefully, manage your purse and build a balanced team. All prices are fictional game values.</p>
+ </div>
+</section>
 
-<div class="code-text code1">&lt;?php echo "Hello World"; ?&gt;</div>
-<div class="code-text code2">function register() { return true; }</div>
-<div class="code-text code3">const sport = "Cricket";</div>
-<div class="code-text code4">if (user.valid) { submit(); }</div>
-<div class="code-text code5">python -m pip install django</div>
-<div class="code-text code6">SELECT * FROM students;</div>
-<div class="code-text code7">npm install react</div>
-<div class="code-text code8">git commit -m "sports"</div>
-<div class="code-text code9">while (true) { code(); }</div>
-<div class="code-text code10">console.log("Register");</div>
+<section id="game" class="screen">
+ <div class="stats">
+  <div class="stat"><small>YOUR PURSE</small><strong id="userMoney">₹50 Cr</strong></div>
+  <div class="stat"><small>AI PURSE</small><strong id="aiMoney">₹50 Cr</strong></div>
+  <div class="stat"><small>PLAYERS SOLD</small><strong id="soldCount">0</strong></div>
+ </div>
 
-<div class="container">
-  <div class="college-header">
-    <div class="college-name">JHARSUGUDA ENGINEERING SCHOOL</div>
-    <div class="dept-name">IT DEPARTMENT</div>
+ <div class="auction-layout">
+  <div class="panel player-card">
+   <div class="section-title">🔨 LIVE AUCTION</div>
+   <img id="playerPhoto" class="player-photo" src="" alt="Cricket player">
+   <div class="player-name" id="playerName">Player</div>
+   <div class="player-meta" id="playerCountry">Country</div>
+   <div class="role" id="playerRole">BATTER</div>
+   <div class="rating" id="playerRating">90 OVR</div>
+   <div class="bid-label">CURRENT BID</div>
+   <div class="bid-price" id="currentBid">₹1.0 Cr</div>
+   <div id="bidLeader" class="player-meta">Opening bid</div>
+   <div class="timer" id="timer">YOUR TURN</div>
+   <div class="bid-actions">
+    <button class="btn" id="bidBtn" onclick="userBid()">BID + ₹0.5 Cr</button>
+    <button class="btn danger" id="passBtn" onclick="userPass()">PASS</button>
+   </div>
+   <p class="info" id="auctionMessage">Place your bid or pass.</p>
   </div>
 
-  <div class="progress-bar">
-    <div class="progress-step active" id="step1">1</div>
-    <div class="progress-step" id="step2">2</div>
-    <div class="progress-step" id="step3">3</div>
-    <div class="progress-step" id="step4">4</div>
-    <div class="progress-step" id="step5">5</div>
+  <div>
+   <div class="panel">
+    <div class="side-title">🏆 YOUR TEAM</div>
+    <div class="team-box">
+     <div class="team-head"><span>YOU</span><span id="userSquadCount">0 players</span></div>
+     <div class="progress"><i id="userProgress"></i></div>
+     <div class="player-list" id="userSquad"></div>
+    </div>
+    <div class="side-title">🤖 AI TEAM</div>
+    <div class="team-box">
+     <div class="team-head"><span>AI OPPONENT</span><span id="aiSquadCount">0 players</span></div>
+     <div class="progress"><i id="aiProgress"></i></div>
+     <div class="player-list" id="aiSquad"></div>
+    </div>
+   </div>
+   <div class="panel">
+    <div class="side-title">📢 AUCTION HISTORY</div>
+    <div class="log" id="log">Auction is ready. Good luck!</div>
+   </div>
   </div>
+ </div>
+</section>
 
-  <form id="multiForm" action="https://formspree.io/f/xnparqpq" method="POST">
-    
-    <div class="page active" id="page1">
-      <h2>&gt; Student_Details_</h2>
-      <input type="text" name="name" placeholder="Full_Name" required>
-      <input type="tel" name="number" placeholder="Mobile_Number" pattern="[0-9]{10}" required>
-      <input type="text" name="regd" placeholder="Registration_Number" required>
-      <button type="button" class="btn-next" onclick="nextPage(2)">NEXT ➜</button>
-    </div>
-
-    <div class="page" id="page2">
-      <h2>&gt; Select_Gender_</h2>
-      <div class="radio-group">
-        <div class="radio-card" onclick="selectRadio(this)">
-          <input type="radio" name="gender" value="Male" required>
-          <span>👨 Male</span>
-        </div>
-        <div class="radio-card" onclick="selectRadio(this)">
-          <input type="radio" name="gender" value="Female">
-          <span>👩 Female</span>
-        </div>
-      </div>
-      <div class="btn-group">
-        <button type="button" class="btn-back" onclick="prevPage(1)">⬅ BACK</button>
-        <button type="button" class="btn-next" onclick="nextPage(3)">NEXT ➜</button>
-      </div>
-    </div>
-
-    <div class="page" id="page3">
-      <h2>&gt; Living_Type_</h2>
-      <div class="radio-group">
-        <div class="radio-card" onclick="selectRadio(this)">
-          <input type="radio" name="hostel" value="Hosteller" required>
-          <span>🏠 Hosteller</span>
-        </div>
-        <div class="radio-card" onclick="selectRadio(this)">
-          <input type="radio" name="hostel" value="Dayscholar">
-          <span>🏡 Dayscholar</span>
-        </div>
-      </div>
-      <div class="btn-group">
-        <button type="button" class="btn-back" onclick="prevPage(2)">⬅ BACK</button>
-        <button type="button" class="btn-next" onclick="nextPage(4)">NEXT ➜</button>
-      </div>
-    </div>
-
-    <div class="page" id="page4">
-      <h2>&gt; Select_Sport_</h2>
-      
-      <div class="sport-label">⚡ Sport 1 (Compulsory)</div>
-      <select name="sport1" id="sportSelect1" onchange="checkOther1()" required>
-        <option value="">Select_Sport_1</option>
-        <option>Cricket 🏏</option>
-        <option>Football ⚽</option>
-        <option>Volleyball 🏐</option>
-        <option>Badminton 🏸</option>
-        <option>Kho_Kho 🏃</option>
-        <option>Kabaddi 🤼</option>
-        <option value="other1">Other ➕</option>
-      </select>
-      <input type="text" name="otherSport1" id="otherSportInput1" placeholder="Type_Your_Sport_1" style="display:none;">
-
-      <div class="sport-label-optional">⚡ Sport 2 (Optional)</div>
-      <select name="sport2" id="sportSelect2" onchange="checkOther2()">
-        <option value="">Select_Sport_2 (Optional)</option>
-        <option>Cricket 🏏</option>
-        <option>Football ⚽</option>
-        <option>Volleyball 🏐</option>
-        <option>Badminton 🏸</option>
-        <option>Kho_Kho 🏃</option>
-        <option>Kabaddi 🤼</option>
-        <option value="other2">Other ➕</option>
-      </select>
-      <input type="text" name="otherSport2" id="otherSportInput2" placeholder="Type_Your_Sport_2" style="display:none;">
-
-      <div class="sport-info">ℹ️ Minimum 1 sport required, maximum 2 sports allowed</div>
-
-      <div class="btn-group">
-        <button type="button" class="btn-back" onclick="prevPage(3)">⬅ BACK</button>
-        <button type="button" class="btn-next" onclick="nextPage(5)">NEXT ➜</button>
-      </div>
-    </div>
-
-    <div class="page" id="page5">
-      <h2>&gt; Confirm_&_Submit_</h2>
-      <div style="color: #b3ffd9; text-align: center; padding: 10px 0; font-size: 22px;">
-        <p style="margin: 10px 0;">✅ All details filled correctly?</p>
-        <p style="margin: 10px 0;">Click submit to complete registration</p>
-      </div>
-
-      <div class="captcha-container">
-        <div class="captcha-row">
-          <label>
-            <input type="checkbox" id="captchaCheck" onchange="validateCaptcha()">
-            🤖 I'm not a robot
-          </label>
-        </div>
-        <div class="captcha-puzzle">
-          <span id="captchaQuestion">2 + 3 = ?</span>
-          <input type="text" id="captchaAnswer" placeholder="Enter answer" oninput="validateCaptcha()">
-        </div>
-        <div class="captcha-error" id="captchaError">❌ Please complete the captcha!</div>
-      </div>
-
-      <div class="btn-group">
-        <button type="button" class="btn-back" onclick="prevPage(4)">⬅ BACK</button>
-        <button type="submit" class="btn-submit" id="submitBtn" disabled>🔒 VERIFY & SUBMIT</button>
-      </div>
-    </div>
-
-  </form>
-
-  <div class="success-message" id="successMsg">
-    <p style="font-size: 40px; margin-bottom: 20px;">✅</p>
-    <p>Registration Successful!</p>
-    <p style="font-size: 18px; margin-top: 10px;">📧 Check your email for confirmation</p>
+<section id="result" class="screen">
+ <div class="panel">
+  <div class="section-title">🏆 AUCTION COMPLETED</div>
+  <div class="winner" id="winnerText"></div>
+  <div class="result-grid">
+   <div class="result-team">
+    <h3>YOUR TEAM</h3>
+    <p id="finalUser"></p>
+    <p id="userScore"></p>
+   </div>
+   <div class="result-team">
+    <h3>AI TEAM</h3>
+    <p id="finalAI"></p>
+    <p id="aiScore"></p>
+   </div>
   </div>
-</div>
+  <div style="text-align:center;margin-top:20px">
+   <button class="btn" onclick="location.reload()">PLAY AGAIN</button>
+  </div>
+ </div>
+</section>
+</main>
+<footer>ULTIMATE CRICKET AUCTION · UNOFFICIAL FAN-MADE GAME</footer>
 
 <script>
-let currentPage = 1;
-let captchaSolved = false;
+const players=[
+ {name:"Virat Kohli",country:"India",role:"Batter",rating:96,price:10,photo:"https://en.wikipedia.org/wiki/Special:FilePath/Virat_Kohli.jpg"},
+ {name:"Rohit Sharma",country:"India",role:"Batter",rating:94,price:9,photo:"https://en.wikipedia.org/wiki/Special:FilePath/Rohit_Sharma.jpg"},
+ {name:"MS Dhoni",country:"India",role:"Wicketkeeper",rating:93,price:8,photo:"https://en.wikipedia.org/wiki/Special:FilePath/MS_Dhoni.jpg"},
+ {name:"Jasprit Bumrah",country:"India",role:"Bowler",rating:97,price:9,photo:"https://en.wikipedia.org/wiki/Special:FilePath/Jasprit_Bumrah.jpg"},
+ {name:"Hardik Pandya",country:"India",role:"All-rounder",rating:91,price:8,photo:"https://en.wikipedia.org/wiki/Special:FilePath/Hardik_Pandya.jpg"},
+ {name:"Suryakumar Yadav",country:"India",role:"Batter",rating:92,price:7,photo:"https://en.wikipedia.org/wiki/Special:FilePath/Suryakumar_Yadav.jpg"},
+ {name:"Ravindra Jadeja",country:"India",role:"All-rounder",rating:92,price:7,photo:"https://en.wikipedia.org/wiki/Special:FilePath/Ravindra_Jadeja.jpg"},
+ {name:"Shubman Gill",country:"India",role:"Batter",rating:90,price:7,photo:"https://en.wikipedia.org/wiki/Special:FilePath/Shubman_Gill.jpg"},
+ {name:"Rishabh Pant",country:"India",role:"Wicketkeeper",rating:90,price:7,photo:"https://en.wikipedia.org/wiki/Special:FilePath/Rishabh_Pant.jpg"},
+ {name:"Mohammed Shami",country:"India",role:"Bowler",rating:89,price:6,photo:"https://en.wikipedia.org/wiki/Special:FilePath/Mohammed_Shami.jpg"},
+ {name:"KL Rahul",country:"India",role:"Wicketkeeper",rating:89,price:6,photo:"https://en.wikipedia.org/wiki/Special:FilePath/KL_Rahul.jpg"},
+ {name:"Yashasvi Jaiswal",country:"India",role:"Batter",rating:91,price:7,photo:"https://en.wikipedia.org/wiki/Special:FilePath/Yashasvi_Jaiswal.jpg"},
+ {name:"Rashid Khan",country:"Afghanistan",role:"Bowler",rating:95,price:9,photo:"https://en.wikipedia.org/wiki/Special:FilePath/Rashid_Khan_(cricketer).jpg"},
+ {name:"Jos Buttler",country:"England",role:"Wicketkeeper",rating:94,price:9,photo:"https://en.wikipedia.org/wiki/Special:FilePath/Jos_Buttler.jpg"},
+ {name:"Pat Cummins",country:"Australia",role:"Bowler",rating:93,price:8,photo:"https://en.wikipedia.org/wiki/Special:FilePath/Pat_Cummins.jpg"},
+ {name:"David Warner",country:"Australia",role:"Batter",rating:91,price:7,photo:"https://en.wikipedia.org/wiki/Special:FilePath/David_Warner_(cricketer).jpg"},
+ {name:"Glenn Maxwell",country:"Australia",role:"All-rounder",rating:91,price:7,photo:"https://en.wikipedia.org/wiki/Special:FilePath/Glenn_Maxwell.jpg"},
+ {name:"Trent Boult",country:"New Zealand",role:"Bowler",rating:90,price:7,photo:"https://en.wikipedia.org/wiki/Special:FilePath/Trent_Boult.jpg"},
+ {name:"Kane Williamson",country:"New Zealand",role:"Batter",rating:90,price:7,photo:"https://en.wikipedia.org/wiki/Special:FilePath/Kane_Williamson.jpg"},
+ {name:"Andre Russell",country:"West Indies",role:"All-rounder",rating:93,price:8,photo:"https://en.wikipedia.org/wiki/Special:FilePath/Andre_Russell.jpg"},
+ {name:"Nicholas Pooran",country:"West Indies",role:"Wicketkeeper",rating:91,price:7,photo:"https://en.wikipedia.org/wiki/Special:FilePath/Nicholas_Pooran.jpg"},
+ {name:"Sunil Narine",country:"West Indies",role:"All-rounder",rating:92,price:7,photo:"https://en.wikipedia.org/wiki/Special:FilePath/Sunil_Narine.jpg"},
+ {name:"Faf du Plessis",country:"South Africa",role:"Batter",rating:89,price:6,photo:"https://en.wikipedia.org/wiki/Special:FilePath/Faf_du_Plessis.jpg"},
+ {name:"Kagiso Rabada",country:"South Africa",role:"Bowler",rating:91,price:7,photo:"https://en.wikipedia.org/wiki/Special:FilePath/Kagiso_Rabada.jpg"},
+ {name:"AB de Villiers",country:"South Africa",role:"Batter",rating:96,price:10,photo:"https://en.wikipedia.org/wiki/Special:FilePath/AB_de_Villiers.jpg"}
+];
 
-function generateCaptcha() {
-  const num1 = Math.floor(Math.random() * 10) + 1;
-  const num2 = Math.floor(Math.random() * 10) + 1;
-  document.getElementById('captchaQuestion').textContent = `${num1} + ${num2} = ?`;
-  document.getElementById('captchaAnswer').dataset.answer = num1 + num2;
-  document.getElementById('captchaCheck').checked = false;
-  document.getElementById('captchaAnswer').value = '';
-  captchaSolved = false;
-  document.getElementById('submitBtn').disabled = true;
-  document.getElementById('submitBtn').textContent = '🔒 VERIFY & SUBMIT';
-  document.getElementById('captchaError').classList.remove('show');
+let target=5,purse=50,userMoney=50,aiMoney=50;
+let pool=[],index=0,current=null,bid=0,leader="none";
+let userTeam=[],aiTeam=[],sold=0,timer=null,seconds=15,turn=0,ended=false;
+const $=id=>document.getElementById(id);
+const money=n=>"₹"+n.toFixed(1)+" Cr";
+function show(id){
+ document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+ $(id).classList.add("active");
 }
-
-function validateCaptcha() {
-  const check = document.getElementById('captchaCheck').checked;
-  const answer = document.getElementById('captchaAnswer').value;
-  const correctAnswer = document.getElementById('captchaAnswer').dataset.answer;
-  
-  if (check && answer == correctAnswer) {
-    captchaSolved = true;
-    document.getElementById('captchaError').classList.remove('show');
-    document.getElementById('submitBtn').disabled = false;
-    document.getElementById('submitBtn').textContent = '🚀 SUBMIT';
-  } else {
-    captchaSolved = false;
-    document.getElementById('submitBtn').disabled = true;
-    document.getElementById('submitBtn').textContent = '🔒 VERIFY & SUBMIT';
-    if (answer && answer != correctAnswer) {
-      document.getElementById('captchaError').textContent = '❌ Wrong answer! Please try again.';
-      document.getElementById('captchaError').classList.add('show');
-    } else if (!check) {
-      document.getElementById('captchaError').textContent = '❌ Please check "I\'m not a robot"';
-      document.getElementById('captchaError').classList.add('show');
-    }
-  }
+function startGame(size){
+ target=size;purse=size===5?50:100;
+ userMoney=purse;aiMoney=purse;
+ pool=[...players].sort(()=>Math.random()-.5).slice(0,size===5?10:25);
+ userTeam=[];aiTeam=[];index=0;sold=0;ended=false;
+ $("log").innerHTML="";
+ show("game");updateTeams();nextPlayer();
 }
-
-function checkOther1() {
-  const select = document.getElementById('sportSelect1');
-  const otherInput = document.getElementById('otherSportInput1');
-  if (select.value === 'other1') {
-    otherInput.style.display = 'block';
-    otherInput.required = true;
-  } else {
-    otherInput.style.display = 'none';
-    otherInput.required = false;
-    otherInput.value = '';
-  }
+function nextPlayer(){
+ clearInterval(timer);
+ if(userTeam.length>=target||aiTeam.length>=target||index>=pool.length){finish();return}
+ current=pool[index++];
+ bid=Math.max(1,current.price*.25);
+ leader="none";turn=0;seconds=15;
+ $("playerName").textContent=current.name;
+ $("playerCountry").textContent=current.country;
+ $("playerRole").textContent=current.role;
+ $("playerRating").textContent=current.rating+" OVR";
+ $("playerPhoto").src=current.photo;
+ $("playerPhoto").onerror=()=>{$("playerPhoto").src="https://placehold.co/500x500/202b3c/f5c451?text="+encodeURIComponent(current.name)};
+ updateBid();
+ log("Now auctioning "+current.name+" ("+current.role+")");
+ userTurn();
 }
-
-function checkOther2() {
-  const select = document.getElementById('sportSelect2');
-  const otherInput = document.getElementById('otherSportInput2');
-  if (select.value === 'other2') {
-    otherInput.style.display = 'block';
-    otherInput.required = false;
-  } else {
-    otherInput.style.display = 'none';
-    otherInput.required = false;
-    otherInput.value = '';
-  }
+function updateBid(){
+ $("currentBid").textContent=money(bid);
+ $("bidLeader").textContent=leader==="user"?"You are leading":leader==="ai"?"AI is leading":"Opening bid";
+ $("userMoney").textContent=money(userMoney);
+ $("aiMoney").textContent=money(aiMoney);
+ $("soldCount").textContent=sold;
 }
-
-function nextPage(page) {
-  if (page === 2) {
-    const name = document.querySelector('input[name="name"]').value;
-    const number = document.querySelector('input[name="number"]').value;
-    const regd = document.querySelector('input[name="regd"]').value;
-    
-    if (!name || !number || !regd) {
-      alert('Please fill all fields!');
-      return;
-    }
-    if (number.length !== 10) {
-      alert('Please enter valid 10-digit mobile number!');
-      return;
-    }
-  }
-  
-  if (page === 3 && !document.querySelector('input[name="gender"]:checked')) {
-    alert('Please select gender!');
-    return;
-  }
-  
-  if (page === 4 && !document.querySelector('input[name="hostel"]:checked')) {
-    alert('Please select living type!');
-    return;
-  }
-  
-  if (page === 5) {
-    const sport1 = document.getElementById('sportSelect1').value;
-    const sport2 = document.getElementById('sportSelect2').value;
-    
-    if (!sport1) {
-      alert('⚠️ Please select at least 1 sport!');
-      return;
-    }
-    
-    if (sport1 === 'other1') {
-      const otherSport1 = document.getElementById('otherSportInput1').value.trim();
-      if (!otherSport1) {
-        alert('⚠️ Please enter your sport name!');
-        document.getElementById('otherSportInput1').focus();
-        return;
-      }
-    }
-    
-    if (sport2 === 'other2') {
-      const otherSport2 = document.getElementById('otherSportInput2').value.trim();
-      if (!otherSport2) {
-        alert('⚠️ Please enter your sport name!');
-        document.getElementById('otherSportInput2').focus();
-        return;
-      }
-    }
-    
-    generateCaptcha();
-  }
-  
-  document.getElementById('page' + currentPage).classList.remove('active');
-  document.getElementById('page' + page).classList.add('active');
-  
-  document.getElementById('step' + currentPage).classList.remove('active');
-  document.getElementById('step' + currentPage).classList.add('done');
-  document.getElementById('step' + page).classList.add('active');
-  
-  currentPage = page;
+function userTurn(){
+ clearInterval(timer);turn=1;seconds=15;
+ $("timer").textContent="YOUR TURN · "+seconds+"s";
+ $("auctionMessage").textContent="Bid or pass. The AI will respond.";
+ $("bidBtn").disabled=userTeam.length>=target||userMoney<bid+.5;
+ $("passBtn").disabled=false;
+ timer=setInterval(()=>{
+  seconds--;$("timer").textContent="YOUR TURN · "+seconds+"s";
+  if(seconds<=0){clearInterval(timer);userPass(true)}
+ },1000);
 }
-
-function prevPage(page) {
-  document.getElementById('page' + currentPage).classList.remove('active');
-  document.getElementById('page' + page).classList.add('active');
-  
-  document.getElementById('step' + currentPage).classList.remove('active');
-  document.getElementById('step' + page).classList.remove('done');
-  document.getElementById('step' + page).classList.add('active');
-  
-  currentPage = page;
+function userBid(){
+ if(turn!==1||userMoney<bid+.5||userTeam.length>=target)return;
+ clearInterval(timer);bid=+(bid+.5).toFixed(1);
+ userMoney=+(userMoney).toFixed(1);
+ leader="user";updateBid();log("You bid "+money(bid));
+ aiTurn();
 }
-
-function selectRadio(element) {
-  element.parentElement.querySelectorAll('.radio-card').forEach(card => {
-    card.classList.remove('selected');
-  });
-  element.classList.add('selected');
-  element.querySelector('input').checked = true;
+function userPass(auto=false){
+ if(turn!==1)return;
+ clearInterval(timer);turn=0;
+ if(leader==="user"){sellPlayer();return}
+ $("auctionMessage").textContent=auto?"Time expired.":"You passed.";
+ aiTurn();
 }
-
-document.getElementById('multiForm').addEventListener('submit', function(e) {
-  if (!captchaSolved) {
-    e.preventDefault();
-    alert('⚠️ Please complete the captcha first!');
-    document.getElementById('captchaError').textContent = '❌ Please complete the captcha!';
-    document.getElementById('captchaError').classList.add('show');
-    return;
+function aiTurn(){
+ clearInterval(timer);turn=2;
+ $("timer").textContent="AI THINKING...";
+ $("bidBtn").disabled=true;$("passBtn").disabled=true;
+ setTimeout(()=>{
+  if(ended)return;
+  let need=target-aiTeam.length;
+  let canBid=aiMoney>=bid+.5&&aiTeam.length<target;
+  let valueLimit=current.price*(current.rating>=94?1.8:current.rating>=90?1.5:1.25);
+  let smart=Math.random()<.65 && bid<valueLimit && need>0;
+  if(canBid&&smart){
+   bid=+(bid+.5).toFixed(1);leader="ai";
+   log("AI bids "+money(bid));
+   updateBid();
+   if(userMoney>=bid+.5&&userTeam.length<target){
+    $("auctionMessage").textContent="AI has raised the bid! Your move.";
+    userTurn();
+   }else sellPlayer();
+  }else{
+   log("AI passes.");
+   if(leader==="user")sellPlayer();
+   else{
+    if(aiMoney>=bid&&aiTeam.length<target){
+     leader="ai";sellPlayer();
+    }else{leader="none";sellPlayer()}
+   }
   }
-  
-  e.preventDefault();
-  document.getElementById('multiForm').style.display = 'none';
-  document.querySelector('.progress-bar').style.display = 'none';
-  document.querySelector('.college-header').style.display = 'none';
-  document.getElementById('successMsg').classList.add('show');
-  
-  setTimeout(() => {
-    document.getElementById('multiForm').submit();
-  }, 1000);
-});
-
-window.onload = function() {
-  generateCaptcha();
-};
+ },1000+Math.random()*900);
+}
+function sellPlayer(){
+ clearInterval(timer);turn=0;
+ if(leader==="user"){
+  userMoney=+(userMoney-bid).toFixed(1);
+  userTeam.push({...current,paid:bid});
+  log("SOLD: "+current.name+" to YOU for "+money(bid));
+ }else if(leader==="ai"){
+  aiMoney=+(aiMoney-bid).toFixed(1);
+  aiTeam.push({...current,paid:bid});
+  log("SOLD: "+current.name+" to AI for "+money(bid));
+ }else log(current.name+" goes unsold.");
+ sold++;updateTeams();updateBid();
+ $("bidBtn").disabled=true;$("passBtn").disabled=true;
+ $("timer").textContent="PLAYER SOLD";
+ $("auctionMessage").textContent="Next player coming up...";
+ setTimeout(nextPlayer,1600);
+}
+function updateTeams(){
+ $("userSquadCount").textContent=userTeam.length+"/"+target+" players";
+ $("aiSquadCount").textContent=aiTeam.length+"/"+target+" players";
+ $("userProgress").style.width=(userTeam.length/target*100)+"%";
+ $("aiProgress").style.width=(aiTeam.length/target*100)+"%";
+ $("userSquad").innerHTML=userTeam.map(p=>`<div class="player-row"><span>${p.name}</span><span>${money(p.paid)}</span></div>`).join("")||"No players yet";
+ $("aiSquad").innerHTML=aiTeam.map(p=>`<div class="player-row"><span>${p.name}</span><span>${money(p.paid)}</span></div>`).join("")||"No players yet";
+}
+function log(msg){
+ const d=document.createElement("div");d.textContent="› "+msg;
+ $("log").prepend(d);
+}
+function score(team){
+ if(!team.length)return 0;
+ return Math.round(team.reduce((a,p)=>a+p.rating,0)/team.length*10)/10;
+}
+function finish(){
+ clearInterval(timer);ended=true;
+ show("result");
+ let us=score(userTeam),as=score(aiTeam);
+ $("winnerText").textContent=us>as?"🏆 YOU WIN!":as>us?"🤖 AI WINS!":"🤝 IT'S A DRAW!";
+ $("finalUser").innerHTML=userTeam.map(p=>p.name+" – "+money(p.paid)).join("<br>")||"No players";
+ $("finalAI").innerHTML=aiTeam.map(p=>p.name+" – "+money(p.paid)).join("<br>")||"No players";
+ $("userScore").textContent="Team rating: "+us+" / 100";
+ $("aiScore").textContent="Team rating: "+as+" / 100";
+}
 </script>
-
 </body>
 </html>
