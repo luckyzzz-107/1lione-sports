@@ -1843,12 +1843,15 @@ function createMegaPool() {
 // ==========================================
 
 function createFranchisePool(teamName) {
+  const selected = TEAMS.find(team => team.name === teamName || team.short === teamName);
+  const teamCode = selected ? selected.short : teamName;
+
   const teamPlayers = PLAYERS.filter(
-    player => player.team === teamName
+    player => player.team === teamCode
   );
 
   const otherPlayers = PLAYERS.filter(
-    player => player.team !== teamName
+    player => player.team !== teamCode
   );
 
   // Selected franchise players get priority.
@@ -1991,7 +1994,7 @@ function logEvent(message) {
   const logBox = $("liveLog");
   if (logBox) {
     logBox.innerHTML = state.log
-      .map(item => `<div class="log-entry">${escapeHTML(item)}</div>`)
+      .map(item => `<div class="log-item">${escapeHTML(item)}</div>`)
       .join("");
   }
 }
@@ -2255,7 +2258,7 @@ function updateUI() {
     return state.squads[side].map((player, index) => `
       <div class="squad-player">
         <span>${index + 1}. ${escapeHTML(playerName(player))}</span>
-        <strong>₹${money(player.soldPrice)}</strong>
+        <span>₹${money(player.soldPrice)}</span>
       </div>
     `).join("");
   };
@@ -2335,9 +2338,14 @@ function startGame(mode, teamName = null) {
   const picker = $("picker");
   const game = $("game");
 
-  if (home) home.style.display = "none";
-  if (picker) picker.style.display = "none";
-  if (game) game.style.display = "block";
+  if (home) { home.classList.add("hidden"); home.style.display = "none"; }
+  if (picker) { picker.classList.add("hidden"); picker.style.display = "none"; }
+  if (game) { game.classList.remove("hidden"); game.style.display = "block"; }
+
+  const gameTitle = $("gameTitle");
+  if (gameTitle) gameTitle.textContent = mode === "franchise"
+    ? `${state.team.toUpperCase()} AUCTION`
+    : "MEGA AUCTION";
 
   logEvent("🏏 Auction is starting!");
   speak("Namaskar dosto! Auction shuru hone wala hai!");
@@ -2633,6 +2641,10 @@ function showFranchisePicker() {
   if (game) game.style.display = "none";
   if (picker) picker.style.display = "block";
 
+  if (picker) picker.classList.remove("hidden");
+  if (home) home.classList.add("hidden");
+  if (game) game.classList.add("hidden");
+
   const grid = $("teamGrid");
   if (!grid) return;
 
@@ -2640,7 +2652,7 @@ function showFranchisePicker() {
     <button class="team-card"
       data-team="${escapeHTML(team.name)}"
       style="--team-color:${escapeHTML(team.color || "#d9a441")}">
-      <span class="team-icon">${escapeHTML(team.icon || "🏏")}</span>
+      <span class="team-symbol">${escapeHTML(team.icon || "🏏")}</span>
       <strong>${escapeHTML(team.name)}</strong>
       <small>${escapeHTML(team.short || "")}</small>
     </button>
@@ -2811,6 +2823,9 @@ function showModal(title, body) {
   const overlay = $("overlay");
   if (!overlay) return;
 
+  overlay.classList.remove("hidden");
+  overlay.style.display = "flex";
+
   const modalTitle = $("modalTitle");
   const modalBody = $("modalBody");
 
@@ -2822,7 +2837,10 @@ function showModal(title, body) {
 
 function hideModal() {
   const overlay = $("overlay");
-  if (overlay) overlay.style.display = "none";
+  if (overlay) {
+    overlay.classList.add("hidden");
+    overlay.style.display = "none";
+  }
 }
 
 function finishGame() {
@@ -2946,9 +2964,9 @@ function goHome() {
   const picker = $("picker");
   const game = $("game");
 
-  if (home) home.style.display = "block";
-  if (picker) picker.style.display = "none";
-  if (game) game.style.display = "none";
+  if (home) { home.classList.remove("hidden"); home.style.display = "block"; }
+  if (picker) { picker.classList.add("hidden"); picker.style.display = "none"; }
+  if (game) { game.classList.add("hidden"); game.style.display = "none"; }
 }
 
 function restartAuction() {
@@ -3105,9 +3123,11 @@ document.addEventListener("DOMContentLoaded", function () {
   const picker = $("picker");
   const home = $("home");
 
-  if (game) game.style.display = "none";
-  if (picker) picker.style.display = "none";
-  if (home) home.style.display = "block";
+  if (game) { game.classList.add("hidden"); game.style.display = "none"; }
+  if (picker) { picker.classList.add("hidden"); picker.style.display = "none"; }
+  if (home) { home.classList.remove("hidden"); home.style.display = "block"; }
+  const modal = $("overlay");
+  if (modal) { modal.classList.add("hidden"); modal.style.display = "none"; }
 
   const soundBtn = $("soundBtn");
 
